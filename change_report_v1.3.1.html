@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>SimpleReader v1.3.1 修复：热键显示窗体后翻页键失效（要两次显示） · 改动对比报告</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:0 0 60px; background:#f5f7fa; color:#1f2733;
+         font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  header { background: linear-gradient(120deg,#131a2b 0%,#1e3358 55%,#2b5ea8 100%);
+           color:#fff; padding: 34px 0 30px; margin-bottom: 24px; }
+  header h1 { margin:0 0 8px; font-size:24px; letter-spacing:.5px; }
+  header p { margin:0; opacity:.82; font-size:13px; }
+  header .tags { margin-top:16px; display:flex; gap:8px; flex-wrap:wrap; }
+  header .tags span { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25);
+           padding:3px 10px; border-radius:20px; font-size:12px; }
+  .legend { display:flex; gap:18px; align-items:center; font-size:12.5px; color:#5c6a80;
+            margin: 0 0 18px; padding:10px 14px; background:#fff; border-radius:8px;
+            box-shadow:0 1px 3px rgba(20,30,50,.07); flex-wrap:wrap; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px;
+            vertical-align:-2px; margin-right:6px; }
+  .summary { background:#fff; border-radius:10px; box-shadow:0 1px 3px rgba(20,30,50,.09);
+             padding:14px 18px; margin-bottom:22px; }
+  .summary table { width:100%; border-collapse:collapse; font-size:13px; }
+  .summary th { text-align:left; color:#6b7a90; font-weight:600; padding:6px 10px;
+                border-bottom:1px solid #eaeef4; font-size:12.5px; }
+  .summary td { padding:6px 10px; border-bottom:1px solid #f2f5f9; }
+  .summary td.name { font-family:Consolas,Menlo,monospace; font-size:12px; word-break:break-all; }
+  .pill { display:inline-block; min-width:52px; text-align:center; font-size:11.5px;
+          padding:2px 8px; border-radius:20px; font-weight:600; }
+  .pill.mod { background:#e8f1fd; color:#2b5ea8; }
+  .pill.add { background:#e9f7ee; color:#1a7a44; }
+  .pill.del { background:#fdeeee; color:#a8382a; }
+  .num.add { color:#1a7a44; font-weight:600; }
+  .num.del { color:#a8382a; font-weight:600; }
+  .file { background:#fff; border-radius:10px; box-shadow:0 1px 3px rgba(20,30,50,.09);
+          margin-bottom:22px; overflow:hidden; }
+  .file .fname { font-family:Consolas,Menlo,monospace; font-size:12.5px; font-weight:600;
+          background:#eef2f8; border-bottom:1px solid #dde5ef;
+          border-radius:10px 10px 0 0; padding:9px 12px; color:#28456e;
+          word-break:break-all; display:flex; justify-content:space-between;
+          gap:12px; align-items:center; flex-wrap:wrap; }
+  .file .fname .stat { font-family:-apple-system,"Microsoft YaHei",sans-serif;
+          font-size:12px; font-weight:400; color:#6b7a90; white-space:nowrap; }
+  .fnote { font-size:13px; color:#46536a; background:#fbfcfe; border-bottom:1px solid #dde5ef;
+           padding:9px 12px; line-height:1.7; }
+  .fnote:empty { display:none; }
+  table.diff { width:100%; border-collapse:collapse;
+           font-family:Consolas,Menlo,"Courier New",monospace; font-size:12.5px; table-layout:fixed; }
+  table.diff td { padding:1px 8px; vertical-align:top; white-space:pre-wrap; word-break:break-all; }
+  td.no { width:58px; text-align:right; color:#9aa7bb; background:#fafbfd; user-select:none;
+          border-right:1px solid #eef1f6; font-size:11.5px; }
+  td.sign { width:18px; text-align:center; user-select:none; font-weight:700; }
+  tr.del td { background:#fdeeee; color:#8c2a1e; }
+  tr.del td.no { background:#f8e2e2; color:#b07267; }
+  tr.ins td { background:#e9f7ee; color:#16613a; }
+  tr.ins td.no { background:#dcf0e4; color:#5c8a71; }
+  tr.sep td { background:#f4f6fa; color:#98a5b8; text-align:center; font-size:11.5px;
+              padding:3px 0; border-top:1px dashed #dde5ef; border-bottom:1px dashed #dde5ef; }
+  tr.ctx td { color:#5c6a80; }
+  .nonebox { color:#8794a8; font-style:italic; padding:14px; text-align:center; font-size:13px; }
+  footer { color:#98a5b8; font-size:12px; text-align:center; margin-top:30px; }
+</style></head><body>
+<header><div class="wrap">
+<h1>SimpleReader v1.3.1 修复：热键显示窗体后翻页键失效（要两次显示）</h1>
+<p>代码改动前后对比（左红 = 修改前，右绿 = 修改后）</p>
+<div class="tags"><span>文件数：2</span><span>生成时间：2026-10-16 17:11</span></div>
+</div></header><div class="wrap">
+<div class="legend"><span><i style="background:#fdeeee;border:1px solid #e8c4c4"></i>删除的行（修改前）</span><span><i style="background:#e9f7ee;border:1px solid #b9dfc9"></i>新增的行（修改后）</span><span><i style="background:#fafbfd;border:1px solid #e6eaf1"></i>未改动的上下文</span></div>
+<div class="summary"><table>
+<tr><th style="width:44px">类型</th><th>文件</th><th style="width:82px">新增</th><th style="width:82px">删除</th></tr>
+<tr><td><span class="pill mod">修改</span></td><td class="name">SimpleReader/MainWindow.xaml.cs</td><td class="num add">+59</td><td class="num del">-8</td></tr>
+<tr><td><span class="pill mod">修改</span></td><td class="name">SimpleReader/App.xaml.cs</td><td class="num add">+3</td><td class="num del">-2</td></tr>
+<tr><td></td><td style="color:#6b7a90;font-weight:600">合计</td><td class="num add">+62</td><td class="num del">-10</td></tr>
+</table></div>
+<div class="file">
+<div class="fname"><span>SimpleReader/MainWindow.xaml.cs</span><span class="stat">+59 / -8 · LF · 40.7 KB</span></div>
+<div class="fnote">焦点保障重写：IsReallyForeground(Win32判定) + ForceForeground + EnsureKeyboardFocus 三段重试；OnPreviewKeyDown 折算 Key.System→SystemKey</div>
+<table class="diff">
+<tr class="ctx"><td class="no">1</td><td class="no">1</td><td class="sign">&nbsp;</td><td>using System;</td></tr>
+<tr class="ctx"><td class="no">2</td><td class="no">2</td><td class="sign">&nbsp;</td><td>using System.Collections.Generic;</td></tr>
+<tr class="ctx"><td class="no">3</td><td class="no">3</td><td class="sign">&nbsp;</td><td>using System.IO;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 25 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">29</td><td class="no">29</td><td class="sign">&nbsp;</td><td>        [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr hWnd, int Msg, IntPtr wParam, IntPtr lParam);</td></tr>
+<tr class="ctx"><td class="no">30</td><td class="no">30</td><td class="sign">&nbsp;</td><td>        [DllImport("user32.dll")] static extern bool ReleaseCapture();</td></tr>
+<tr class="ctx"><td class="no">31</td><td class="no">31</td><td class="sign">&nbsp;</td><td>        [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr hWnd);</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">32</td><td class="sign">+</td><td>        [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">33</td><td class="sign">+</td><td>        [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);</td></tr>
+<tr class="ctx"><td class="no">32</td><td class="no">34</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">33</td><td class="no">35</td><td class="sign">&nbsp;</td><td>        AppConfig _cfg;</td></tr>
+<tr class="ctx"><td class="no">34</td><td class="no">36</td><td class="sign">&nbsp;</td><td>        HotkeyManager _hotkeys;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 166 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">201</td><td class="no">203</td><td class="sign">&nbsp;</td><td>            }</td></tr>
+<tr class="ctx"><td class="no">202</td><td class="no">204</td><td class="sign">&nbsp;</td><td>        }</td></tr>
+<tr class="ctx"><td class="no">203</td><td class="no">205</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="del"><td class="no">204</td><td class="no"></td><td class="sign">−</td><td>        // 让本窗口稳稳拿到键盘焦点（翻页按键的前提）。</td></tr>
+<tr class="del"><td class="no">205</td><td class="no"></td><td class="sign">−</td><td>        // ShowInTaskbar=False 的置顶窗口切走再切回时可能失去键盘焦点，需要主动夺回。</td></tr>
+<tr class="del"><td class="no">206</td><td class="no"></td><td class="sign">−</td><td>        void EnsureKeyboardFocus()</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">206</td><td class="sign">+</td><td>        // ------------------------------ 键盘焦点 ------------------------------</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">207</td><td class="sign">+</td><td>        // 翻页按键（空格/方向键/PgUp/PgDn）的前提是「本窗口真的是前台窗口」。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">208</td><td class="sign">+</td><td>        // ShowInTaskbar=False 的置顶窗口在隐藏/显示切换时很容易丢掉前台身份。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">209</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">210</td><td class="sign">+</td><td>        // 当前真正处于前台的窗口是否属于本进程。**不看 WPF 的 IsActive**：隐藏/显示</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">211</td><td class="sign">+</td><td>        // 刚切换的那一拍它可能还停留在旧值（明明已经不在前台却报 true），据此判断会</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">212</td><td class="sign">+</td><td>        // 直接早退、一次激活都不做 —— 这正是"按快捷键显示窗体后空格翻页失效、</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">213</td><td class="sign">+</td><td>        // 要再隐藏显示一次才好使（两次显示）"的根因。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">214</td><td class="sign">+</td><td>        static bool IsReallyForeground()</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">215</td><td class="sign">+</td><td>        {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">216</td><td class="sign">+</td><td>            IntPtr fg = GetForegroundWindow();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">217</td><td class="sign">+</td><td>            if (fg == IntPtr.Zero) return false;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">218</td><td class="sign">+</td><td>            uint pid;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">219</td><td class="sign">+</td><td>            GetWindowThreadProcessId(fg, out pid);</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">220</td><td class="sign">+</td><td>            return pid == (uint)System.Diagnostics.Process.GetCurrentProcess().Id;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">221</td><td class="sign">+</td><td>        }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">222</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">223</td><td class="sign">+</td><td>        // 强行把本窗口推到前台并拿到键盘焦点</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">224</td><td class="sign">+</td><td>        void ForceForeground(string tag)</td></tr>
+<tr class="ctx"><td class="no">207</td><td class="no">225</td><td class="sign">&nbsp;</td><td>        {</td></tr>
+<tr class="ctx"><td class="no">208</td><td class="no">226</td><td class="sign">&nbsp;</td><td>            try</td></tr>
+<tr class="ctx"><td class="no">209</td><td class="no">227</td><td class="sign">&nbsp;</td><td>            {</td></tr>
+<tr class="del"><td class="no">210</td><td class="no"></td><td class="sign">−</td><td>                if (IsActive &amp;&amp; IsKeyboardFocusWithin) return;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">228</td><td class="sign">+</td><td>                if (!IsVisible) return;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">229</td><td class="sign">+</td><td>                IntPtr h = new WindowInteropHelper(this).Handle;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">230</td><td class="sign">+</td><td>                if (h == IntPtr.Zero) return;</td></tr>
+<tr class="ctx"><td class="no">211</td><td class="no">231</td><td class="sign">&nbsp;</td><td>                Topmost = false; Topmost = true;   // 置顶窗口有时需重新声明置顶才能被激活</td></tr>
+<tr class="ctx"><td class="no">212</td><td class="no">232</td><td class="sign">&nbsp;</td><td>                Activate();</td></tr>
+<tr class="del"><td class="no">213</td><td class="no"></td><td class="sign">−</td><td>                IntPtr h = new WindowInteropHelper(this).Handle;</td></tr>
+<tr class="del"><td class="no">214</td><td class="no"></td><td class="sign">−</td><td>                if (h != IntPtr.Zero) SetForegroundWindow(h);</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">233</td><td class="sign">+</td><td>                SetForegroundWindow(h);</td></tr>
+<tr class="ctx"><td class="no">215</td><td class="no">234</td><td class="sign">&nbsp;</td><td>                if (!IsKeyboardFocusWithin) Keyboard.Focus(this);</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">235</td><td class="sign">+</td><td>                DebugLog.Write("【焦点】夺回前台(" + tag + ") → 前台是本进程=" + IsReallyForeground() +</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">236</td><td class="sign">+</td><td>                    " IsActive=" + IsActive + " focusIn=" + IsKeyboardFocusWithin);</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">237</td><td class="sign">+</td><td>            }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">238</td><td class="sign">+</td><td>            catch { }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">239</td><td class="sign">+</td><td>        }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">240</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">241</td><td class="sign">+</td><td>        // 让本窗口稳稳拿到键盘焦点。立刻夺一次之后，再在「布局完成」「渲染完成」各补一次：</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">242</td><td class="sign">+</td><td>        // Window.Show() 返回时 Win32 层的 HWND 往往还没完成可见化（WPF 把真正的</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">243</td><td class="sign">+</td><td>        // ShowWindow 放在渲染那一趟做），此刻 Activate/SetForegroundWindow 会被系统</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">244</td><td class="sign">+</td><td>        // 静默忽略 —— 这就是"按快捷键显示窗体后翻页键失效、要两次显示"的第二个原因。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">245</td><td class="sign">+</td><td>        public void EnsureKeyboardFocus()</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">246</td><td class="sign">+</td><td>        {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">247</td><td class="sign">+</td><td>            try</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">248</td><td class="sign">+</td><td>            {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">249</td><td class="sign">+</td><td>                if (IsReallyForeground() &amp;&amp; IsKeyboardFocusWithin) return;   // 已在前台且焦点在手</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">250</td><td class="sign">+</td><td>                DebugLog.Write("【焦点】聚焦请求：前台是本进程=" + IsReallyForeground() +</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">251</td><td class="sign">+</td><td>                    " IsActive=" + IsActive + " focusIn=" + IsKeyboardFocusWithin +</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">252</td><td class="sign">+</td><td>                    " IsVisible=" + IsVisible);</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">253</td><td class="sign">+</td><td>                ForceForeground("立即");</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">254</td><td class="sign">+</td><td>                Dispatcher.BeginInvoke(new Action(() =&gt;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">255</td><td class="sign">+</td><td>                {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">256</td><td class="sign">+</td><td>                    if (!IsReallyForeground()) ForceForeground("布局后");</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">257</td><td class="sign">+</td><td>                }), System.Windows.Threading.DispatcherPriority.Loaded);</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">258</td><td class="sign">+</td><td>                Dispatcher.BeginInvoke(new Action(() =&gt;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">259</td><td class="sign">+</td><td>                {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">260</td><td class="sign">+</td><td>                    if (!IsReallyForeground()) ForceForeground("渲染后");</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">261</td><td class="sign">+</td><td>                }), System.Windows.Threading.DispatcherPriority.Background);</td></tr>
+<tr class="ctx"><td class="no">216</td><td class="no">262</td><td class="sign">&nbsp;</td><td>            }</td></tr>
+<tr class="ctx"><td class="no">217</td><td class="no">263</td><td class="sign">&nbsp;</td><td>            catch { }</td></tr>
+<tr class="ctx"><td class="no">218</td><td class="no">264</td><td class="sign">&nbsp;</td><td>        }</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 576 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">795</td><td class="no">841</td><td class="sign">&nbsp;</td><td>        // Shift+空格/PgUp/↑/← 向上翻（到块顶自动回上一块底部）；Home/End 跳首末块</td></tr>
+<tr class="ctx"><td class="no">796</td><td class="no">842</td><td class="sign">&nbsp;</td><td>        protected override void OnPreviewKeyDown(KeyEventArgs e)</td></tr>
+<tr class="ctx"><td class="no">797</td><td class="no">843</td><td class="sign">&nbsp;</td><td>        {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">844</td><td class="sign">+</td><td>            // Alt+某键在 WPF 里以 Key.System 送达（真实键在 SystemKey）。设置里的显示热键</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">845</td><td class="sign">+</td><td>            // 常是 Alt+组合（如 Alt+W），用过之后系统可能仍带着 Alt 状态把随后的空格/</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">846</td><td class="sign">+</td><td>            // 方向键送进来；若只判断 e.Key 就会整键漏掉。统一折算成真实键再分发。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">847</td><td class="sign">+</td><td>            Key key = e.Key == Key.System ? e.SystemKey : e.Key;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">848</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">798</td><td class="no">849</td><td class="sign">&nbsp;</td><td>            // 诊断：任何到达本窗口的按键都记一笔。若"按了没反应"而日志里查不到这一行，</td></tr>
+<tr class="ctx"><td class="no">799</td><td class="no">850</td><td class="sign">&nbsp;</td><td>            // 即可断定按键根本没送到窗口（键盘焦点不在本窗口），而不是翻页逻辑的问题。</td></tr>
+<tr class="del"><td class="no">800</td><td class="no"></td><td class="sign">−</td><td>            DebugLog.Write("【按键到达】" + e.Key + " mods=" + Keyboard.Modifiers +</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">851</td><td class="sign">+</td><td>            DebugLog.Write("【按键到达】" + key + " (raw=" + e.Key + ") mods=" + Keyboard.Modifiers +</td></tr>
+<tr class="ctx"><td class="no">801</td><td class="no">852</td><td class="sign">&nbsp;</td><td>                " active=" + IsActive + " focusIn=" + IsKeyboardFocusWithin +</td></tr>
+<tr class="ctx"><td class="no">802</td><td class="no">853</td><td class="sign">&nbsp;</td><td>                " offset=" + DebugLog.N(Scroller.VerticalOffset));</td></tr>
+<tr class="ctx"><td class="no">803</td><td class="no">854</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="del"><td class="no">804</td><td class="no"></td><td class="sign">−</td><td>            switch (e.Key)</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">855</td><td class="sign">+</td><td>            switch (key)</td></tr>
+<tr class="ctx"><td class="no">805</td><td class="no">856</td><td class="sign">&nbsp;</td><td>            {</td></tr>
+<tr class="ctx"><td class="no">806</td><td class="no">857</td><td class="sign">&nbsp;</td><td>                case Key.Escape:</td></tr>
+<tr class="ctx"><td class="no">807</td><td class="no">858</td><td class="sign">&nbsp;</td><td>                    ToggleVisibility(); e.Handled = true; break;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 75 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">883</td><td class="no">934</td><td class="sign">&nbsp;</td><td>    }</td></tr>
+<tr class="ctx"><td class="no">884</td><td class="no">935</td><td class="sign">&nbsp;</td><td>}</td></tr>
+<tr class="ctx"><td class="no">885</td><td class="no">936</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+</div>
+<div class="file">
+<div class="fname"><span>SimpleReader/App.xaml.cs</span><span class="stat">+3 / -2 · LF · 6.4 KB</span></div>
+<div class="fnote">版本号 v1.3.0 → v1.3.1；第二实例唤出路径改走 EnsureKeyboardFocus</div>
+<table class="diff">
+<tr class="ctx"><td class="no">1</td><td class="no">1</td><td class="sign">&nbsp;</td><td>using System;</td></tr>
+<tr class="ctx"><td class="no">2</td><td class="no">2</td><td class="sign">&nbsp;</td><td>using System.Drawing;</td></tr>
+<tr class="ctx"><td class="no">3</td><td class="no">3</td><td class="sign">&nbsp;</td><td>using System.Threading;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 7 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">11</td><td class="no">11</td><td class="sign">&nbsp;</td><td>    /// &lt;/summary&gt;</td></tr>
+<tr class="ctx"><td class="no">12</td><td class="no">12</td><td class="sign">&nbsp;</td><td>    public partial class App : Application</td></tr>
+<tr class="ctx"><td class="no">13</td><td class="no">13</td><td class="sign">&nbsp;</td><td>    {</td></tr>
+<tr class="del"><td class="no">14</td><td class="no"></td><td class="sign">−</td><td>        internal const string Version = "v1.3.0";</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">14</td><td class="sign">+</td><td>        internal const string Version = "v1.3.1";</td></tr>
+<tr class="ctx"><td class="no">15</td><td class="no">15</td><td class="sign">&nbsp;</td><td>        const string MutexName = "SimpleReader.SingleInstance";</td></tr>
+<tr class="ctx"><td class="no">16</td><td class="no">16</td><td class="sign">&nbsp;</td><td>        const string ShowEventName = "SimpleReader.ShowExisting";</td></tr>
+<tr class="ctx"><td class="no">17</td><td class="no">17</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 66 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">84</td><td class="no">84</td><td class="sign">&nbsp;</td><td>                    {</td></tr>
+<tr class="ctx"><td class="no">85</td><td class="no">85</td><td class="sign">&nbsp;</td><td>                        _main.Show();</td></tr>
+<tr class="ctx"><td class="no">86</td><td class="no">86</td><td class="sign">&nbsp;</td><td>                        _main.WindowState = WindowState.Normal;</td></tr>
+<tr class="del"><td class="no">87</td><td class="no"></td><td class="sign">−</td><td>                        _main.Activate();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">87</td><td class="sign">+</td><td>                        // 与热键显示走同一条焦点保障路径（Show 后立刻 Activate 太早，系统会忽略）</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">88</td><td class="sign">+</td><td>                        _main.EnsureKeyboardFocus();</td></tr>
+<tr class="ctx"><td class="no">88</td><td class="no">89</td><td class="sign">&nbsp;</td><td>                    }</td></tr>
+<tr class="ctx"><td class="no">89</td><td class="no">90</td><td class="sign">&nbsp;</td><td>                    Notify("程序已在运行（当前 " + Version + "）。\r\n" +</td></tr>
+<tr class="ctx"><td class="no">90</td><td class="no">91</td><td class="sign">&nbsp;</td><td>                           "若要换新版本：请先托盘右键→退出本实例，再启动新 exe。");</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 62 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">153</td><td class="no">154</td><td class="sign">&nbsp;</td><td>    }</td></tr>
+<tr class="ctx"><td class="no">154</td><td class="no">155</td><td class="sign">&nbsp;</td><td>}</td></tr>
+<tr class="ctx"><td class="no">155</td><td class="no">156</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+</div>
+<footer>由 gen_change_report.py 生成 · 2026-10-16 17:11</footer>
+</div></body></html>

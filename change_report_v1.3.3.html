@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>SimpleReader v1.3.3 新增：右键菜单显示当前章节 · 改动对比报告</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:0 0 60px; background:#f5f7fa; color:#1f2733;
+         font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  header { background: linear-gradient(120deg,#131a2b 0%,#1e3358 55%,#2b5ea8 100%);
+           color:#fff; padding: 34px 0 30px; margin-bottom: 24px; }
+  header h1 { margin:0 0 8px; font-size:24px; letter-spacing:.5px; }
+  header p { margin:0; opacity:.82; font-size:13px; }
+  header .tags { margin-top:16px; display:flex; gap:8px; flex-wrap:wrap; }
+  header .tags span { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25);
+           padding:3px 10px; border-radius:20px; font-size:12px; }
+  .legend { display:flex; gap:18px; align-items:center; font-size:12.5px; color:#5c6a80;
+            margin: 0 0 18px; padding:10px 14px; background:#fff; border-radius:8px;
+            box-shadow:0 1px 3px rgba(20,30,50,.07); flex-wrap:wrap; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px;
+            vertical-align:-2px; margin-right:6px; }
+  .summary { background:#fff; border-radius:10px; box-shadow:0 1px 3px rgba(20,30,50,.09);
+             padding:14px 18px; margin-bottom:22px; }
+  .summary table { width:100%; border-collapse:collapse; font-size:13px; }
+  .summary th { text-align:left; color:#6b7a90; font-weight:600; padding:6px 10px;
+                border-bottom:1px solid #eaeef4; font-size:12.5px; }
+  .summary td { padding:6px 10px; border-bottom:1px solid #f2f5f9; }
+  .summary td.name { font-family:Consolas,Menlo,monospace; font-size:12px; word-break:break-all; }
+  .pill { display:inline-block; min-width:52px; text-align:center; font-size:11.5px;
+          padding:2px 8px; border-radius:20px; font-weight:600; }
+  .pill.mod { background:#e8f1fd; color:#2b5ea8; }
+  .pill.add { background:#e9f7ee; color:#1a7a44; }
+  .pill.del { background:#fdeeee; color:#a8382a; }
+  .num.add { color:#1a7a44; font-weight:600; }
+  .num.del { color:#a8382a; font-weight:600; }
+  .file { background:#fff; border-radius:10px; box-shadow:0 1px 3px rgba(20,30,50,.09);
+          margin-bottom:22px; overflow:hidden; }
+  .file .fname { font-family:Consolas,Menlo,monospace; font-size:12.5px; font-weight:600;
+          background:#eef2f8; border-bottom:1px solid #dde5ef;
+          border-radius:10px 10px 0 0; padding:9px 12px; color:#28456e;
+          word-break:break-all; display:flex; justify-content:space-between;
+          gap:12px; align-items:center; flex-wrap:wrap; }
+  .file .fname .stat { font-family:-apple-system,"Microsoft YaHei",sans-serif;
+          font-size:12px; font-weight:400; color:#6b7a90; white-space:nowrap; }
+  .fnote { font-size:13px; color:#46536a; background:#fbfcfe; border-bottom:1px solid #dde5ef;
+           padding:9px 12px; line-height:1.7; }
+  .fnote:empty { display:none; }
+  table.diff { width:100%; border-collapse:collapse;
+           font-family:Consolas,Menlo,"Courier New",monospace; font-size:12.5px; table-layout:fixed; }
+  table.diff td { padding:1px 8px; vertical-align:top; white-space:pre-wrap; word-break:break-all; }
+  td.no { width:58px; text-align:right; color:#9aa7bb; background:#fafbfd; user-select:none;
+          border-right:1px solid #eef1f6; font-size:11.5px; }
+  td.sign { width:18px; text-align:center; user-select:none; font-weight:700; }
+  tr.del td { background:#fdeeee; color:#8c2a1e; }
+  tr.del td.no { background:#f8e2e2; color:#b07267; }
+  tr.ins td { background:#e9f7ee; color:#16613a; }
+  tr.ins td.no { background:#dcf0e4; color:#5c8a71; }
+  tr.sep td { background:#f4f6fa; color:#98a5b8; text-align:center; font-size:11.5px;
+              padding:3px 0; border-top:1px dashed #dde5ef; border-bottom:1px dashed #dde5ef; }
+  tr.ctx td { color:#5c6a80; }
+  .nonebox { color:#8794a8; font-style:italic; padding:14px; text-align:center; font-size:13px; }
+  footer { color:#98a5b8; font-size:12px; text-align:center; margin-top:30px; }
+</style></head><body>
+<header><div class="wrap">
+<h1>SimpleReader v1.3.3 新增：右键菜单显示当前章节</h1>
+<p>代码改动前后对比（左红 = 修改前，右绿 = 修改后）</p>
+<div class="tags"><span>文件数：4</span><span>生成时间：2026-11-18 15:58</span></div>
+</div></header><div class="wrap">
+<div class="legend"><span><i style="background:#fdeeee;border:1px solid #e8c4c4"></i>删除的行（修改前）</span><span><i style="background:#e9f7ee;border:1px solid #b9dfc9"></i>新增的行（修改后）</span><span><i style="background:#fafbfd;border:1px solid #e6eaf1"></i>未改动的上下文</span></div>
+<div class="summary"><table>
+<tr><th style="width:44px">类型</th><th>文件</th><th style="width:82px">新增</th><th style="width:82px">删除</th></tr>
+<tr><td><span class="pill mod">修改</span></td><td class="name">SimpleReader/TextLoader.cs</td><td class="num add">+31</td><td class="num del">—</td></tr>
+<tr><td><span class="pill mod">修改</span></td><td class="name">SimpleReader/MainWindow.xaml.cs</td><td class="num add">+94</td><td class="num del">—</td></tr>
+<tr><td><span class="pill mod">修改</span></td><td class="name">SimpleReader/MainWindow.xaml</td><td class="num add">+2</td><td class="num del">—</td></tr>
+<tr><td><span class="pill mod">修改</span></td><td class="name">SimpleReader/App.xaml.cs</td><td class="num add">+1</td><td class="num del">-1</td></tr>
+<tr><td></td><td style="color:#6b7a90;font-weight:600">合计</td><td class="num add">+128</td><td class="num del">-1</td></tr>
+</table></div>
+<div class="file">
+<div class="fname"><span>SimpleReader/TextLoader.cs</span><span class="stat">+31 / -0 · LF · 3.8 KB</span></div>
+<div class="fnote">新增章节标题识别（行首锚定正则 + Chapter 索引）</div>
+<table class="diff">
+<tr class="ctx"><td class="no">1</td><td class="no">1</td><td class="sign">&nbsp;</td><td>using System.Collections.Generic;</td></tr>
+<tr class="ctx"><td class="no">2</td><td class="no">2</td><td class="sign">&nbsp;</td><td>using System.IO;</td></tr>
+<tr class="ctx"><td class="no">3</td><td class="no">3</td><td class="sign">&nbsp;</td><td>using System.Text;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">4</td><td class="sign">+</td><td>using System.Text.RegularExpressions;</td></tr>
+<tr class="ctx"><td class="no">4</td><td class="no">5</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">5</td><td class="no">6</td><td class="sign">&nbsp;</td><td>namespace SimpleReader</td></tr>
+<tr class="ctx"><td class="no">6</td><td class="no">7</td><td class="sign">&nbsp;</td><td>{</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 3 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">10</td><td class="no">11</td><td class="sign">&nbsp;</td><td>    /// &lt;/summary&gt;</td></tr>
+<tr class="ctx"><td class="no">11</td><td class="no">12</td><td class="sign">&nbsp;</td><td>    public static class TextLoader</td></tr>
+<tr class="ctx"><td class="no">12</td><td class="no">13</td><td class="sign">&nbsp;</td><td>    {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">14</td><td class="sign">+</td><td>        // 章节标题：整行以「第X章/回/节/卷/部」开头，后面可跟空格和标题文字。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">15</td><td class="sign">+</td><td>        // 行首锚定 + 行尾收束，避免正文里"第三章里他说……"这种句子被误判成标题。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">16</td><td class="sign">+</td><td>        static readonly Regex ChapterLine = new Regex(</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">17</td><td class="sign">+</td><td>            @"^[ \t]*第[0-9０-９零〇一二三四五六七八九十百千两]{1,10}[章节回卷部][^\r\n]{0,80}$",</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">18</td><td class="sign">+</td><td>            RegexOptions.Multiline | RegexOptions.Compiled);</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">19</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">20</td><td class="sign">+</td><td>        /// &lt;summary&gt;一本书里识别出的章节标题：全文字符偏移 + 标题整行文字。&lt;/summary&gt;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">21</td><td class="sign">+</td><td>        public class Chapter</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">22</td><td class="sign">+</td><td>        {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">23</td><td class="sign">+</td><td>            public int Offset;      // 标题首字在全文中的字符下标</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">24</td><td class="sign">+</td><td>            public string Title;    // 标题整行（已 Trim）</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">25</td><td class="sign">+</td><td>        }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">26</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">27</td><td class="sign">+</td><td>        /// &lt;summary&gt;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">28</td><td class="sign">+</td><td>        /// 扫描全文，返回所有章节标题（按出现顺序）。用全文匹配而非分块后的页，</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">29</td><td class="sign">+</td><td>        /// 因为章节标题可能恰好落在两块交界处；全文扫描不受分页影响。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">30</td><td class="sign">+</td><td>        /// &lt;/summary&gt;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">31</td><td class="sign">+</td><td>        public static List&lt;Chapter&gt; FindChapters(string text)</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">32</td><td class="sign">+</td><td>        {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">33</td><td class="sign">+</td><td>            var list = new List&lt;Chapter&gt;();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">34</td><td class="sign">+</td><td>            if (string.IsNullOrEmpty(text)) return list;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">35</td><td class="sign">+</td><td>            foreach (Match m in ChapterLine.Matches(text))</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">36</td><td class="sign">+</td><td>            {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">37</td><td class="sign">+</td><td>                string title = m.Value.Trim();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">38</td><td class="sign">+</td><td>                if (title.Length == 0) continue;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">39</td><td class="sign">+</td><td>                list.Add(new Chapter { Offset = m.Index, Title = title });</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">40</td><td class="sign">+</td><td>            }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">41</td><td class="sign">+</td><td>            return list;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">42</td><td class="sign">+</td><td>        }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">43</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">13</td><td class="no">44</td><td class="sign">&nbsp;</td><td>        public static string Load(string path)</td></tr>
+<tr class="ctx"><td class="no">14</td><td class="no">45</td><td class="sign">&nbsp;</td><td>        {</td></tr>
+<tr class="ctx"><td class="no">15</td><td class="no">46</td><td class="sign">&nbsp;</td><td>            byte[] bytes = File.ReadAllBytes(path);</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 47 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">63</td><td class="no">94</td><td class="sign">&nbsp;</td><td>    }</td></tr>
+<tr class="ctx"><td class="no">64</td><td class="no">95</td><td class="sign">&nbsp;</td><td>}</td></tr>
+<tr class="ctx"><td class="no">65</td><td class="no">96</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+</div>
+<div class="file">
+<div class="fname"><span>SimpleReader/MainWindow.xaml.cs</span><span class="stat">+94 / -0 · LF · 48.0 KB</span></div>
+<div class="fnote">新增章节定位：全文偏移换算 + 当前章节判定 + 菜单即时显示 + 点击气泡</div>
+<table class="diff">
+<tr class="ctx"><td class="no">1</td><td class="no">1</td><td class="sign">&nbsp;</td><td>using System;</td></tr>
+<tr class="ctx"><td class="no">2</td><td class="no">2</td><td class="sign">&nbsp;</td><td>using System.Collections.Generic;</td></tr>
+<tr class="ctx"><td class="no">3</td><td class="no">3</td><td class="sign">&nbsp;</td><td>using System.IO;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 48 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">52</td><td class="no">52</td><td class="sign">&nbsp;</td><td>        List&lt;string&gt; _pages;</td></tr>
+<tr class="ctx"><td class="no">53</td><td class="no">53</td><td class="sign">&nbsp;</td><td>        int _currentPage;</td></tr>
+<tr class="ctx"><td class="no">54</td><td class="no">54</td><td class="sign">&nbsp;</td><td>        double _lastExtent = -1, _lastViewport = -1;   // 诊断用：上一次已知的滚动范围</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">55</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">56</td><td class="sign">+</td><td>        // 章节定位：全文的章节标题索引 + 每块在全文中的起始字符偏移。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">57</td><td class="sign">+</td><td>        // 翻页是按块+行号走的，要知道"当前第几章"必须换算回全文字符位置。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">58</td><td class="sign">+</td><td>        List&lt;TextLoader.Chapter&gt; _chapters;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">59</td><td class="sign">+</td><td>        int[] _pageStarts;</td></tr>
+<tr class="ctx"><td class="no">55</td><td class="no">60</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">56</td><td class="no">61</td><td class="sign">&nbsp;</td><td>        public MainWindow()</td></tr>
+<tr class="ctx"><td class="no">57</td><td class="no">62</td><td class="sign">&nbsp;</td><td>        {</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 257 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">315</td><td class="no">320</td><td class="sign">&nbsp;</td><td>            EnsureKeyboardFocus();   // 设置窗口刚关闭，把焦点收回来，避免第一次翻页键落空</td></tr>
+<tr class="ctx"><td class="no">316</td><td class="no">321</td><td class="sign">&nbsp;</td><td>        }</td></tr>
+<tr class="ctx"><td class="no">317</td><td class="no">322</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">323</td><td class="sign">+</td><td>        // ------------------------------ 章节定位 ------------------------------</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">324</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">325</td><td class="sign">+</td><td>        // 建章节索引，并记下每块在全文中的起始字符偏移。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">326</td><td class="sign">+</td><td>        // SplitPages 会在换行处回退切分，各块长度不等，必须逐块累加才是真实偏移。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">327</td><td class="sign">+</td><td>        void BuildChapterIndex(string text)</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">328</td><td class="sign">+</td><td>        {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">329</td><td class="sign">+</td><td>            _chapters = TextLoader.FindChapters(text);</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">330</td><td class="sign">+</td><td>            _pageStarts = new int[_pages.Count];</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">331</td><td class="sign">+</td><td>            int acc = 0;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">332</td><td class="sign">+</td><td>            for (int i = 0; i &lt; _pages.Count; i++)</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">333</td><td class="sign">+</td><td>            {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">334</td><td class="sign">+</td><td>                _pageStarts[i] = acc;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">335</td><td class="sign">+</td><td>                acc += _pages[i].Length;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">336</td><td class="sign">+</td><td>            }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">337</td><td class="sign">+</td><td>            DebugLog.Write("【章节】识别 " + _chapters.Count + " 章 / 全文 " + text.Length +</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">338</td><td class="sign">+</td><td>                " 字 / 分 " + _pages.Count + " 块");</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">339</td><td class="sign">+</td><td>        }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">340</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">341</td><td class="sign">+</td><td>        int TotalChars()</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">342</td><td class="sign">+</td><td>        {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">343</td><td class="sign">+</td><td>            if (_pages == null || _pages.Count == 0 || _pageStarts == null) return 0;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">344</td><td class="sign">+</td><td>            return _pageStarts[_pages.Count - 1] + _pages[_pages.Count - 1].Length;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">345</td><td class="sign">+</td><td>        }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">346</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">347</td><td class="sign">+</td><td>        // 当前屏幕"中部"对应的全文字符偏移。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">348</td><td class="sign">+</td><td>        // 块内用「行号比例 × 块长度」折算字符位置（与检索跳转同样的近似法）：</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">349</td><td class="sign">+</td><td>        // TextBlock 自动换行，每行字数不固定，无法精确反推字符下标；但章节之间</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">350</td><td class="sign">+</td><td>        // 通常隔数千字，几十~几百字的误差不影响判断第几章。用屏幕中部而非顶部，</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">351</td><td class="sign">+</td><td>        // 是因为顶部可能刚好停在上一章末尾，中部更贴近"眼睛正在读的位置"。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">352</td><td class="sign">+</td><td>        int CurrentGlobalOffset()</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">353</td><td class="sign">+</td><td>        {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">354</td><td class="sign">+</td><td>            if (_pages == null || _pageStarts == null || _currentPage &lt; 0 ||</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">355</td><td class="sign">+</td><td>                _currentPage &gt;= _pages.Count) return 0;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">356</td><td class="sign">+</td><td>            SettleStable();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">357</td><td class="sign">+</td><td>            string page = _pages[_currentPage];</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">358</td><td class="sign">+</td><td>            int total = TotalLines();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">359</td><td class="sign">+</td><td>            int midLine = TopLine() + VisibleLines() / 2;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">360</td><td class="sign">+</td><td>            double frac = total &gt; 0 ? (double)midLine / total : 0;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">361</td><td class="sign">+</td><td>            if (frac &lt; 0) frac = 0;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">362</td><td class="sign">+</td><td>            if (frac &gt; 1) frac = 1;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">363</td><td class="sign">+</td><td>            return _pageStarts[_currentPage] + (int)(frac * page.Length);</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">364</td><td class="sign">+</td><td>        }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">365</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">366</td><td class="sign">+</td><td>        // 当前章节：取标题偏移不超过当前位置的最后一个（即"已进入的最后一章"）。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">367</td><td class="sign">+</td><td>        // 开头尚无章节标题时返回 null，由调用方提示"尚未进入正文"。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">368</td><td class="sign">+</td><td>        TextLoader.Chapter CurrentChapter()</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">369</td><td class="sign">+</td><td>        {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">370</td><td class="sign">+</td><td>            if (_chapters == null || _chapters.Count == 0) return null;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">371</td><td class="sign">+</td><td>            int off = CurrentGlobalOffset();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">372</td><td class="sign">+</td><td>            TextLoader.Chapter found = null;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">373</td><td class="sign">+</td><td>            for (int i = 0; i &lt; _chapters.Count; i++)</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">374</td><td class="sign">+</td><td>            {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">375</td><td class="sign">+</td><td>                if (_chapters[i].Offset &lt;= off) found = _chapters[i];</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">376</td><td class="sign">+</td><td>                else break;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">377</td><td class="sign">+</td><td>            }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">378</td><td class="sign">+</td><td>            return found;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">379</td><td class="sign">+</td><td>        }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">380</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">381</td><td class="sign">+</td><td>        // 右键菜单里即时显示当前章节标题（无需点击即可看到第几章）</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">382</td><td class="sign">+</td><td>        void RefreshChapterMenu()</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">383</td><td class="sign">+</td><td>        {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">384</td><td class="sign">+</td><td>            bool hasBook = _pages != null &amp;&amp; _pages.Count &gt; 0;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">385</td><td class="sign">+</td><td>            bool hasChapter = _chapters != null &amp;&amp; _chapters.Count &gt; 0;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">386</td><td class="sign">+</td><td>            MenuChapter.Visibility = hasBook ? Visibility.Visible : Visibility.Collapsed;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">387</td><td class="sign">+</td><td>            MenuChapterSep.Visibility = MenuChapter.Visibility;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">388</td><td class="sign">+</td><td>            if (!hasBook) return;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">389</td><td class="sign">+</td><td>            var ch = CurrentChapter();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">390</td><td class="sign">+</td><td>            if (ch == null)</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">391</td><td class="sign">+</td><td>                MenuChapter.Header = hasChapter ? "当前章节：正文前（目录/序章）" : "当前章节：未识别到章节标题";</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">392</td><td class="sign">+</td><td>            else</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">393</td><td class="sign">+</td><td>                MenuChapter.Header = "当前章节：" + ch.Title;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">394</td><td class="sign">+</td><td>        }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">395</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">318</td><td class="no">396</td><td class="sign">&nbsp;</td><td>        // ------------------------------ 文件 ------------------------------</td></tr>
+<tr class="ctx"><td class="no">319</td><td class="no">397</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">320</td><td class="no">398</td><td class="sign">&nbsp;</td><td>        public void PromptOpenFile()</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 13 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">334</td><td class="no">412</td><td class="sign">&nbsp;</td><td>                ClearSearch();  // 换书时清掉旧的检索状态与高亮</td></tr>
+<tr class="ctx"><td class="no">335</td><td class="no">413</td><td class="sign">&nbsp;</td><td>                string text = TextLoader.Load(path);</td></tr>
+<tr class="ctx"><td class="no">336</td><td class="no">414</td><td class="sign">&nbsp;</td><td>                _pages = TextLoader.SplitPages(text, PageSize);</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">415</td><td class="sign">+</td><td>                BuildChapterIndex(text);</td></tr>
+<tr class="ctx"><td class="no">337</td><td class="no">416</td><td class="sign">&nbsp;</td><td>                ShowPage(resetProgress ? 0 : _cfg.LastPage);</td></tr>
+<tr class="ctx"><td class="no">338</td><td class="no">417</td><td class="sign">&nbsp;</td><td>                _cfg.LastFilePath = path;</td></tr>
+<tr class="ctx"><td class="no">339</td><td class="no">418</td><td class="sign">&nbsp;</td><td>                ConfigService.Save(_cfg);</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 627 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">967</td><td class="no">1046</td><td class="sign">&nbsp;</td><td>            if (hasBook)</td></tr>
+<tr class="ctx"><td class="no">968</td><td class="no">1047</td><td class="sign">&nbsp;</td><td>                MenuProgress.Header = string.Format("第 {0} / {1} 页（{2:0.#}%）",</td></tr>
+<tr class="ctx"><td class="no">969</td><td class="no">1048</td><td class="sign">&nbsp;</td><td>                    _currentPage + 1, _pages.Count, 100.0 * (_currentPage + 1) / _pages.Count);</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">1049</td><td class="sign">+</td><td>            RefreshChapterMenu();</td></tr>
+<tr class="ctx"><td class="no">970</td><td class="no">1050</td><td class="sign">&nbsp;</td><td>        }</td></tr>
+<tr class="ctx"><td class="no">971</td><td class="no">1051</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">972</td><td class="no">1052</td><td class="sign">&nbsp;</td><td>        void MenuOpen_Click(object sender, RoutedEventArgs e) { PromptOpenFile(); }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">1053</td><td class="sign">+</td><td>        void MenuChapter_Click(object sender, RoutedEventArgs e)</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">1054</td><td class="sign">+</td><td>        {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">1055</td><td class="sign">+</td><td>            var ch = CurrentChapter();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">1056</td><td class="sign">+</td><td>            if (ch == null)</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">1057</td><td class="sign">+</td><td>            {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">1058</td><td class="sign">+</td><td>                Notify(_chapters != null &amp;&amp; _chapters.Count &gt; 0</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">1059</td><td class="sign">+</td><td>                    ? "当前还在正文之前（目录/序章）"</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">1060</td><td class="sign">+</td><td>                    : "未识别到章节标题（需形如「第一章 标题」且独占一行）");</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">1061</td><td class="sign">+</td><td>                return;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">1062</td><td class="sign">+</td><td>            }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">1063</td><td class="sign">+</td><td>            int total = TotalChars();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">1064</td><td class="sign">+</td><td>            double pct = total &gt; 0 ? 100.0 * CurrentGlobalOffset() / total : 0;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">1065</td><td class="sign">+</td><td>            Notify(ch.Title + "（全书约 " + pct.ToString("0.#") + "%）");</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">1066</td><td class="sign">+</td><td>        }</td></tr>
+<tr class="ctx"><td class="no">973</td><td class="no">1067</td><td class="sign">&nbsp;</td><td>        void MenuCopy_Click(object sender, RoutedEventArgs e)</td></tr>
+<tr class="ctx"><td class="no">974</td><td class="no">1068</td><td class="sign">&nbsp;</td><td>        {</td></tr>
+<tr class="ctx"><td class="no">975</td><td class="no">1069</td><td class="sign">&nbsp;</td><td>            if (!string.IsNullOrEmpty(ContentText.Text))</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 16 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">992</td><td class="no">1086</td><td class="sign">&nbsp;</td><td>    }</td></tr>
+<tr class="ctx"><td class="no">993</td><td class="no">1087</td><td class="sign">&nbsp;</td><td>}</td></tr>
+<tr class="ctx"><td class="no">994</td><td class="no">1088</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+</div>
+<div class="file">
+<div class="fname"><span>SimpleReader/MainWindow.xaml</span><span class="stat">+2 / -0 · LF · 3.5 KB</span></div>
+<div class="fnote">右键菜单新增「当前章节」项与分隔线</div>
+<table class="diff">
+<tr class="ctx"><td class="no">1</td><td class="no">1</td><td class="sign">&nbsp;</td><td>&lt;Window x:Class="SimpleReader.MainWindow"</td></tr>
+<tr class="ctx"><td class="no">2</td><td class="no">2</td><td class="sign">&nbsp;</td><td>        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"</td></tr>
+<tr class="ctx"><td class="no">3</td><td class="no">3</td><td class="sign">&nbsp;</td><td>        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 3 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">7</td><td class="no">7</td><td class="sign">&nbsp;</td><td>        AllowDrop="True" DragOver="OnDragOver" Drop="OnDrop"&gt;</td></tr>
+<tr class="ctx"><td class="no">8</td><td class="no">8</td><td class="sign">&nbsp;</td><td>    &lt;Window.ContextMenu&gt;</td></tr>
+<tr class="ctx"><td class="no">9</td><td class="no">9</td><td class="sign">&nbsp;</td><td>        &lt;ContextMenu x:Name="MainMenu" Opened="OnMenuOpened"&gt;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">10</td><td class="sign">+</td><td>            &lt;MenuItem x:Name="MenuChapter" Header="当前章节" Click="MenuChapter_Click"/&gt;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">11</td><td class="sign">+</td><td>            &lt;Separator x:Name="MenuChapterSep"/&gt;</td></tr>
+<tr class="ctx"><td class="no">10</td><td class="no">12</td><td class="sign">&nbsp;</td><td>            &lt;MenuItem x:Name="MenuProgress" Header="" IsEnabled="False"/&gt;</td></tr>
+<tr class="ctx"><td class="no">11</td><td class="no">13</td><td class="sign">&nbsp;</td><td>            &lt;Separator x:Name="MenuProgressSep"/&gt;</td></tr>
+<tr class="ctx"><td class="no">12</td><td class="no">14</td><td class="sign">&nbsp;</td><td>            &lt;MenuItem Header="打开文件…" Click="MenuOpen_Click"/&gt;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 37 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">50</td><td class="no">52</td><td class="sign">&nbsp;</td><td>    &lt;/Grid&gt;</td></tr>
+<tr class="ctx"><td class="no">51</td><td class="no">53</td><td class="sign">&nbsp;</td><td>&lt;/Window&gt;</td></tr>
+<tr class="ctx"><td class="no">52</td><td class="no">54</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+</div>
+<div class="file">
+<div class="fname"><span>SimpleReader/App.xaml.cs</span><span class="stat">+1 / -1 · LF · 6.4 KB</span></div>
+<div class="fnote">版本号 v1.3.2 → v1.3.3</div>
+<table class="diff">
+<tr class="ctx"><td class="no">1</td><td class="no">1</td><td class="sign">&nbsp;</td><td>using System;</td></tr>
+<tr class="ctx"><td class="no">2</td><td class="no">2</td><td class="sign">&nbsp;</td><td>using System.Drawing;</td></tr>
+<tr class="ctx"><td class="no">3</td><td class="no">3</td><td class="sign">&nbsp;</td><td>using System.Threading;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 7 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">11</td><td class="no">11</td><td class="sign">&nbsp;</td><td>    /// &lt;/summary&gt;</td></tr>
+<tr class="ctx"><td class="no">12</td><td class="no">12</td><td class="sign">&nbsp;</td><td>    public partial class App : Application</td></tr>
+<tr class="ctx"><td class="no">13</td><td class="no">13</td><td class="sign">&nbsp;</td><td>    {</td></tr>
+<tr class="del"><td class="no">14</td><td class="no"></td><td class="sign">−</td><td>        internal const string Version = "v1.3.2";</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">14</td><td class="sign">+</td><td>        internal const string Version = "v1.3.3";</td></tr>
+<tr class="ctx"><td class="no">15</td><td class="no">15</td><td class="sign">&nbsp;</td><td>        const string MutexName = "SimpleReader.SingleInstance";</td></tr>
+<tr class="ctx"><td class="no">16</td><td class="no">16</td><td class="sign">&nbsp;</td><td>        const string ShowEventName = "SimpleReader.ShowExisting";</td></tr>
+<tr class="ctx"><td class="no">17</td><td class="no">17</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 136 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">154</td><td class="no">154</td><td class="sign">&nbsp;</td><td>    }</td></tr>
+<tr class="ctx"><td class="no">155</td><td class="no">155</td><td class="sign">&nbsp;</td><td>}</td></tr>
+<tr class="ctx"><td class="no">156</td><td class="no">156</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+</div>
+<footer>由 gen_change_report.py 生成 · 2026-11-18 15:58</footer>
+</div></body></html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>SimpleReader v1.3.4 修复：章节识别兼容「第 20章」带空格格式 · 改动对比报告</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:0 0 60px; background:#f5f7fa; color:#1f2733;
+         font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  header { background: linear-gradient(120deg,#131a2b 0%,#1e3358 55%,#2b5ea8 100%);
+           color:#fff; padding: 34px 0 30px; margin-bottom: 24px; }
+  header h1 { margin:0 0 8px; font-size:24px; letter-spacing:.5px; }
+  header p { margin:0; opacity:.82; font-size:13px; }
+  header .tags { margin-top:16px; display:flex; gap:8px; flex-wrap:wrap; }
+  header .tags span { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25);
+           padding:3px 10px; border-radius:20px; font-size:12px; }
+  .legend { display:flex; gap:18px; align-items:center; font-size:12.5px; color:#5c6a80;
+            margin: 0 0 18px; padding:10px 14px; background:#fff; border-radius:8px;
+            box-shadow:0 1px 3px rgba(20,30,50,.07); flex-wrap:wrap; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px;
+            vertical-align:-2px; margin-right:6px; }
+  .summary { background:#fff; border-radius:10px; box-shadow:0 1px 3px rgba(20,30,50,.09);
+             padding:14px 18px; margin-bottom:22px; }
+  .summary table { width:100%; border-collapse:collapse; font-size:13px; }
+  .summary th { text-align:left; color:#6b7a90; font-weight:600; padding:6px 10px;
+                border-bottom:1px solid #eaeef4; font-size:12.5px; }
+  .summary td { padding:6px 10px; border-bottom:1px solid #f2f5f9; }
+  .summary td.name { font-family:Consolas,Menlo,monospace; font-size:12px; word-break:break-all; }
+  .pill { display:inline-block; min-width:52px; text-align:center; font-size:11.5px;
+          padding:2px 8px; border-radius:20px; font-weight:600; }
+  .pill.mod { background:#e8f1fd; color:#2b5ea8; }
+  .pill.add { background:#e9f7ee; color:#1a7a44; }
+  .pill.del { background:#fdeeee; color:#a8382a; }
+  .num.add { color:#1a7a44; font-weight:600; }
+  .num.del { color:#a8382a; font-weight:600; }
+  .file { background:#fff; border-radius:10px; box-shadow:0 1px 3px rgba(20,30,50,.09);
+          margin-bottom:22px; overflow:hidden; }
+  .file .fname { font-family:Consolas,Menlo,monospace; font-size:12.5px; font-weight:600;
+          background:#eef2f8; border-bottom:1px solid #dde5ef;
+          border-radius:10px 10px 0 0; padding:9px 12px; color:#28456e;
+          word-break:break-all; display:flex; justify-content:space-between;
+          gap:12px; align-items:center; flex-wrap:wrap; }
+  .file .fname .stat { font-family:-apple-system,"Microsoft YaHei",sans-serif;
+          font-size:12px; font-weight:400; color:#6b7a90; white-space:nowrap; }
+  .fnote { font-size:13px; color:#46536a; background:#fbfcfe; border-bottom:1px solid #dde5ef;
+           padding:9px 12px; line-height:1.7; }
+  .fnote:empty { display:none; }
+  table.diff { width:100%; border-collapse:collapse;
+           font-family:Consolas,Menlo,"Courier New",monospace; font-size:12.5px; table-layout:fixed; }
+  table.diff td { padding:1px 8px; vertical-align:top; white-space:pre-wrap; word-break:break-all; }
+  td.no { width:58px; text-align:right; color:#9aa7bb; background:#fafbfd; user-select:none;
+          border-right:1px solid #eef1f6; font-size:11.5px; }
+  td.sign { width:18px; text-align:center; user-select:none; font-weight:700; }
+  tr.del td { background:#fdeeee; color:#8c2a1e; }
+  tr.del td.no { background:#f8e2e2; color:#b07267; }
+  tr.ins td { background:#e9f7ee; color:#16613a; }
+  tr.ins td.no { background:#dcf0e4; color:#5c8a71; }
+  tr.sep td { background:#f4f6fa; color:#98a5b8; text-align:center; font-size:11.5px;
+              padding:3px 0; border-top:1px dashed #dde5ef; border-bottom:1px dashed #dde5ef; }
+  tr.ctx td { color:#5c6a80; }
+  .nonebox { color:#8794a8; font-style:italic; padding:14px; text-align:center; font-size:13px; }
+  footer { color:#98a5b8; font-size:12px; text-align:center; margin-top:30px; }
+</style></head><body>
+<header><div class="wrap">
+<h1>SimpleReader v1.3.4 修复：章节识别兼容「第 20章」带空格格式</h1>
+<p>代码改动前后对比（左红 = 修改前，右绿 = 修改后）</p>
+<div class="tags"><span>文件数：2</span><span>生成时间：2026-12-11 11:02</span></div>
+</div></header><div class="wrap">
+<div class="legend"><span><i style="background:#fdeeee;border:1px solid #e8c4c4"></i>删除的行（修改前）</span><span><i style="background:#e9f7ee;border:1px solid #b9dfc9"></i>新增的行（修改后）</span><span><i style="background:#fafbfd;border:1px solid #e6eaf1"></i>未改动的上下文</span></div>
+<div class="summary"><table>
+<tr><th style="width:44px">类型</th><th>文件</th><th style="width:82px">新增</th><th style="width:82px">删除</th></tr>
+<tr><td><span class="pill mod">修改</span></td><td class="name">SimpleReader/TextLoader.cs</td><td class="num add">+5</td><td class="num del">-2</td></tr>
+<tr><td><span class="pill mod">修改</span></td><td class="name">SimpleReader/App.xaml.cs</td><td class="num add">+1</td><td class="num del">-1</td></tr>
+<tr><td></td><td style="color:#6b7a90;font-weight:600">合计</td><td class="num add">+6</td><td class="num del">-3</td></tr>
+</table></div>
+<div class="file">
+<div class="fname"><span>SimpleReader/TextLoader.cs</span><span class="stat">+5 / -2 · LF · 4.2 KB</span></div>
+<div class="fnote">章节正则放宽：「第」与数字、数字与「章」之间允许半角/全角空格与Tab；实测识别从18章增至1027章</div>
+<table class="diff">
+<tr class="ctx"><td class="no">1</td><td class="no">1</td><td class="sign">&nbsp;</td><td>using System.Collections.Generic;</td></tr>
+<tr class="ctx"><td class="no">2</td><td class="no">2</td><td class="sign">&nbsp;</td><td>using System.IO;</td></tr>
+<tr class="ctx"><td class="no">3</td><td class="no">3</td><td class="sign">&nbsp;</td><td>using System.Text;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 7 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">11</td><td class="no">11</td><td class="sign">&nbsp;</td><td>    /// &lt;/summary&gt;</td></tr>
+<tr class="ctx"><td class="no">12</td><td class="no">12</td><td class="sign">&nbsp;</td><td>    public static class TextLoader</td></tr>
+<tr class="ctx"><td class="no">13</td><td class="no">13</td><td class="sign">&nbsp;</td><td>    {</td></tr>
+<tr class="del"><td class="no">14</td><td class="no"></td><td class="sign">−</td><td>        // 章节标题：整行以「第X章/回/节/卷/部」开头，后面可跟空格和标题文字。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">14</td><td class="sign">+</td><td>        // 章节标题：整行以「第 X 章/回/节/卷/部」开头，后面可跟空格和标题文字。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">15</td><td class="sign">+</td><td>        // 「第」与数字之间、数字与「章」之间都允许半角/全角空格或 Tab：</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">16</td><td class="sign">+</td><td>        // 番茄小说下载的 txt 常混用「第 20章」「第11 章」「第 3 章」等格式，</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">17</td><td class="sign">+</td><td>        // 旧正则不允许空格，整本书只认出无空格的少数几章，导致章节显示错位。</td></tr>
+<tr class="ctx"><td class="no">15</td><td class="no">18</td><td class="sign">&nbsp;</td><td>        // 行首锚定 + 行尾收束，避免正文里"第三章里他说……"这种句子被误判成标题。</td></tr>
+<tr class="ctx"><td class="no">16</td><td class="no">19</td><td class="sign">&nbsp;</td><td>        static readonly Regex ChapterLine = new Regex(</td></tr>
+<tr class="del"><td class="no">17</td><td class="no"></td><td class="sign">−</td><td>            @"^[ \t]*第[0-9０-９零〇一二三四五六七八九十百千两]{1,10}[章节回卷部][^\r\n]{0,80}$",</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">20</td><td class="sign">+</td><td>            @"^[ \t　]*第[ \t　]*[0-9０-９零〇一二三四五六七八九十百千两]{1,10}[ \t　]*[章节回卷部][^\r\n]{0,80}$",</td></tr>
+<tr class="ctx"><td class="no">18</td><td class="no">21</td><td class="sign">&nbsp;</td><td>            RegexOptions.Multiline | RegexOptions.Compiled);</td></tr>
+<tr class="ctx"><td class="no">19</td><td class="no">22</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">20</td><td class="no">23</td><td class="sign">&nbsp;</td><td>        /// &lt;summary&gt;一本书里识别出的章节标题：全文字符偏移 + 标题整行文字。&lt;/summary&gt;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 73 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">94</td><td class="no">97</td><td class="sign">&nbsp;</td><td>    }</td></tr>
+<tr class="ctx"><td class="no">95</td><td class="no">98</td><td class="sign">&nbsp;</td><td>}</td></tr>
+<tr class="ctx"><td class="no">96</td><td class="no">99</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+</div>
+<div class="file">
+<div class="fname"><span>SimpleReader/App.xaml.cs</span><span class="stat">+1 / -1 · LF · 6.4 KB</span></div>
+<div class="fnote">版本号 v1.3.3 → v1.3.4</div>
+<table class="diff">
+<tr class="ctx"><td class="no">1</td><td class="no">1</td><td class="sign">&nbsp;</td><td>using System;</td></tr>
+<tr class="ctx"><td class="no">2</td><td class="no">2</td><td class="sign">&nbsp;</td><td>using System.Drawing;</td></tr>
+<tr class="ctx"><td class="no">3</td><td class="no">3</td><td class="sign">&nbsp;</td><td>using System.Threading;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 7 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">11</td><td class="no">11</td><td class="sign">&nbsp;</td><td>    /// &lt;/summary&gt;</td></tr>
+<tr class="ctx"><td class="no">12</td><td class="no">12</td><td class="sign">&nbsp;</td><td>    public partial class App : Application</td></tr>
+<tr class="ctx"><td class="no">13</td><td class="no">13</td><td class="sign">&nbsp;</td><td>    {</td></tr>
+<tr class="del"><td class="no">14</td><td class="no"></td><td class="sign">−</td><td>        internal const string Version = "v1.3.3";</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">14</td><td class="sign">+</td><td>        internal const string Version = "v1.3.4";</td></tr>
+<tr class="ctx"><td class="no">15</td><td class="no">15</td><td class="sign">&nbsp;</td><td>        const string MutexName = "SimpleReader.SingleInstance";</td></tr>
+<tr class="ctx"><td class="no">16</td><td class="no">16</td><td class="sign">&nbsp;</td><td>        const string ShowEventName = "SimpleReader.ShowExisting";</td></tr>
+<tr class="ctx"><td class="no">17</td><td class="no">17</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 136 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">154</td><td class="no">154</td><td class="sign">&nbsp;</td><td>    }</td></tr>
+<tr class="ctx"><td class="no">155</td><td class="no">155</td><td class="sign">&nbsp;</td><td>}</td></tr>
+<tr class="ctx"><td class="no">156</td><td class="no">156</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+</div>
+<footer>由 gen_change_report.py 生成 · 2026-12-11 11:02</footer>
+</div></body></html>

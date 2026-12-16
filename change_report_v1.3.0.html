@@ -1,0 +1,420 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>SimpleReader v1.3.0 翻页&quot;白按一下&quot;修复（第2轮） · 改动对比报告</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:0 0 60px; background:#f5f7fa; color:#1f2733;
+         font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  header { background: linear-gradient(120deg,#131a2b 0%,#1e3358 55%,#2b5ea8 100%);
+           color:#fff; padding: 34px 0 30px; margin-bottom: 24px; }
+  header h1 { margin:0 0 8px; font-size:24px; letter-spacing:.5px; }
+  header p { margin:0; opacity:.82; font-size:13px; }
+  header .tags { margin-top:16px; display:flex; gap:8px; flex-wrap:wrap; }
+  header .tags span { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25);
+           padding:3px 10px; border-radius:20px; font-size:12px; }
+  .legend { display:flex; gap:18px; align-items:center; font-size:12.5px; color:#5c6a80;
+            margin: 0 0 18px; padding:10px 14px; background:#fff; border-radius:8px;
+            box-shadow:0 1px 3px rgba(20,30,50,.07); flex-wrap:wrap; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px;
+            vertical-align:-2px; margin-right:6px; }
+  .summary { background:#fff; border-radius:10px; box-shadow:0 1px 3px rgba(20,30,50,.09);
+             padding:14px 18px; margin-bottom:22px; }
+  .summary table { width:100%; border-collapse:collapse; font-size:13px; }
+  .summary th { text-align:left; color:#6b7a90; font-weight:600; padding:6px 10px;
+                border-bottom:1px solid #eaeef4; font-size:12.5px; }
+  .summary td { padding:6px 10px; border-bottom:1px solid #f2f5f9; }
+  .summary td.name { font-family:Consolas,Menlo,monospace; font-size:12px; word-break:break-all; }
+  .pill { display:inline-block; min-width:52px; text-align:center; font-size:11.5px;
+          padding:2px 8px; border-radius:20px; font-weight:600; }
+  .pill.mod { background:#e8f1fd; color:#2b5ea8; }
+  .pill.add { background:#e9f7ee; color:#1a7a44; }
+  .pill.del { background:#fdeeee; color:#a8382a; }
+  .num.add { color:#1a7a44; font-weight:600; }
+  .num.del { color:#a8382a; font-weight:600; }
+  .file { background:#fff; border-radius:10px; box-shadow:0 1px 3px rgba(20,30,50,.09);
+          margin-bottom:22px; overflow:hidden; }
+  .file .fname { font-family:Consolas,Menlo,monospace; font-size:12.5px; font-weight:600;
+          background:#eef2f8; border-bottom:1px solid #dde5ef;
+          border-radius:10px 10px 0 0; padding:9px 12px; color:#28456e;
+          word-break:break-all; display:flex; justify-content:space-between;
+          gap:12px; align-items:center; flex-wrap:wrap; }
+  .file .fname .stat { font-family:-apple-system,"Microsoft YaHei",sans-serif;
+          font-size:12px; font-weight:400; color:#6b7a90; white-space:nowrap; }
+  .fnote { font-size:13px; color:#46536a; background:#fbfcfe; border-bottom:1px solid #dde5ef;
+           padding:9px 12px; line-height:1.7; }
+  .fnote:empty { display:none; }
+  table.diff { width:100%; border-collapse:collapse;
+           font-family:Consolas,Menlo,"Courier New",monospace; font-size:12.5px; table-layout:fixed; }
+  table.diff td { padding:1px 8px; vertical-align:top; white-space:pre-wrap; word-break:break-all; }
+  td.no { width:58px; text-align:right; color:#9aa7bb; background:#fafbfd; user-select:none;
+          border-right:1px solid #eef1f6; font-size:11.5px; }
+  td.sign { width:18px; text-align:center; user-select:none; font-weight:700; }
+  tr.del td { background:#fdeeee; color:#8c2a1e; }
+  tr.del td.no { background:#f8e2e2; color:#b07267; }
+  tr.ins td { background:#e9f7ee; color:#16613a; }
+  tr.ins td.no { background:#dcf0e4; color:#5c8a71; }
+  tr.sep td { background:#f4f6fa; color:#98a5b8; text-align:center; font-size:11.5px;
+              padding:3px 0; border-top:1px dashed #dde5ef; border-bottom:1px dashed #dde5ef; }
+  tr.ctx td { color:#5c6a80; }
+  .nonebox { color:#8794a8; font-style:italic; padding:14px; text-align:center; font-size:13px; }
+  footer { color:#98a5b8; font-size:12px; text-align:center; margin-top:30px; }
+</style></head><body>
+<header><div class="wrap">
+<h1>SimpleReader v1.3.0 翻页&quot;白按一下&quot;修复（第2轮）</h1>
+<p>代码改动前后对比（左红 = 修改前，右绿 = 修改后）</p>
+<div class="tags"><span>文件数：2</span><span>生成时间：2026-10-13 11:12</span></div>
+</div></header><div class="wrap">
+<div class="legend"><span><i style="background:#fdeeee;border:1px solid #e8c4c4"></i>删除的行（修改前）</span><span><i style="background:#e9f7ee;border:1px solid #b9dfc9"></i>新增的行（修改后）</span><span><i style="background:#fafbfd;border:1px solid #e6eaf1"></i>未改动的上下文</span></div>
+<div class="summary"><table>
+<tr><th style="width:44px">类型</th><th>文件</th><th style="width:82px">新增</th><th style="width:82px">删除</th></tr>
+<tr><td><span class="pill mod">修改</span></td><td class="name">SimpleReader/MainWindow.xaml.cs</td><td class="num add">+115</td><td class="num del">-56</td></tr>
+<tr><td><span class="pill mod">修改</span></td><td class="name">SimpleReader/App.xaml.cs</td><td class="num add">+1</td><td class="num del">-1</td></tr>
+<tr><td></td><td style="color:#6b7a90;font-weight:600">合计</td><td class="num add">+116</td><td class="num del">-57</td></tr>
+</table></div>
+<div class="file">
+<div class="fname"><span>SimpleReader/MainWindow.xaml.cs</span><span class="stat">+115 / -56 · LF · 37.6 KB</span></div>
+<div class="fnote">翻页核心：新增「滚动落实」机制 + SettleStable 稳定结算 + 按键到达日志 + 键盘焦点保障</div>
+<table class="diff">
+<tr class="ctx"><td class="no">1</td><td class="no">1</td><td class="sign">&nbsp;</td><td>using System;</td></tr>
+<tr class="ctx"><td class="no">2</td><td class="no">2</td><td class="sign">&nbsp;</td><td>using System.Collections.Generic;</td></tr>
+<tr class="ctx"><td class="no">3</td><td class="no">3</td><td class="sign">&nbsp;</td><td>using System.IO;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 24 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">28</td><td class="no">28</td><td class="sign">&nbsp;</td><td>        const int HTBOTTOMRIGHT = 17;</td></tr>
+<tr class="ctx"><td class="no">29</td><td class="no">29</td><td class="sign">&nbsp;</td><td>        [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr hWnd, int Msg, IntPtr wParam, IntPtr lParam);</td></tr>
+<tr class="ctx"><td class="no">30</td><td class="no">30</td><td class="sign">&nbsp;</td><td>        [DllImport("user32.dll")] static extern bool ReleaseCapture();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">31</td><td class="sign">+</td><td>        [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr hWnd);</td></tr>
+<tr class="ctx"><td class="no">31</td><td class="no">32</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">32</td><td class="no">33</td><td class="sign">&nbsp;</td><td>        AppConfig _cfg;</td></tr>
+<tr class="ctx"><td class="no">33</td><td class="no">34</td><td class="sign">&nbsp;</td><td>        HotkeyManager _hotkeys;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 7 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">41</td><td class="no">42</td><td class="sign">&nbsp;</td><td>        public MainWindow()</td></tr>
+<tr class="ctx"><td class="no">42</td><td class="no">43</td><td class="sign">&nbsp;</td><td>        {</td></tr>
+<tr class="ctx"><td class="no">43</td><td class="no">44</td><td class="sign">&nbsp;</td><td>            InitializeComponent();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">45</td><td class="sign">+</td><td>            Focusable = true;   // 本窗口自身可持有键盘焦点（翻页按键依赖它）</td></tr>
+<tr class="ctx"><td class="no">44</td><td class="no">46</td><td class="sign">&nbsp;</td><td>            _firstRun = !File.Exists(ConfigService.ConfigPath);</td></tr>
+<tr class="ctx"><td class="no">45</td><td class="no">47</td><td class="sign">&nbsp;</td><td>            _cfg = ConfigService.Load();</td></tr>
+<tr class="ctx"><td class="no">46</td><td class="no">48</td><td class="sign">&nbsp;</td><td>            ApplyConfigToUi();</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 56 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">103</td><td class="no">105</td><td class="sign">&nbsp;</td><td>                SendMessage(new WindowInteropHelper(this).Handle,</td></tr>
+<tr class="ctx"><td class="no">104</td><td class="no">106</td><td class="sign">&nbsp;</td><td>                    WM_NCLBUTTONDOWN, (IntPtr)HTBOTTOMRIGHT, IntPtr.Zero);</td></tr>
+<tr class="ctx"><td class="no">105</td><td class="no">107</td><td class="sign">&nbsp;</td><td>            };</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">108</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">109</td><td class="sign">+</td><td>            // 鼠标移到窗体上即夺回键盘焦点：置顶且不显示任务栏的窗口在切换过其他</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">110</td><td class="sign">+</td><td>            // 程序之后往往不再持有键盘焦点，此时翻页键会被系统送给别的窗口，表现</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">111</td><td class="sign">+</td><td>            // 出来就是"按了没反应、要按第二下"。悬停即聚焦，翻页键随时可用。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">112</td><td class="sign">+</td><td>            MouseEnter += (s, a) =&gt; EnsureKeyboardFocus();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">113</td><td class="sign">+</td><td>            EnsureKeyboardFocus();</td></tr>
+<tr class="ctx"><td class="no">106</td><td class="no">114</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">107</td><td class="no">115</td><td class="sign">&nbsp;</td><td>            // 首次运行用托盘气泡提示关键操作（非模态，不阻塞消息循环，</td></tr>
+<tr class="ctx"><td class="no">108</td><td class="no">116</td><td class="sign">&nbsp;</td><td>            // 模态 MessageBox 会触发 VS 调试器 ContextSwitchDeadlock 误报）</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 80 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">189</td><td class="no">197</td><td class="sign">&nbsp;</td><td>            {</td></tr>
+<tr class="ctx"><td class="no">190</td><td class="no">198</td><td class="sign">&nbsp;</td><td>                Show();</td></tr>
+<tr class="ctx"><td class="no">191</td><td class="no">199</td><td class="sign">&nbsp;</td><td>                WindowState = WindowState.Normal;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">200</td><td class="sign">+</td><td>                EnsureKeyboardFocus();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">201</td><td class="sign">+</td><td>            }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">202</td><td class="sign">+</td><td>        }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">203</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">204</td><td class="sign">+</td><td>        // 让本窗口稳稳拿到键盘焦点（翻页按键的前提）。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">205</td><td class="sign">+</td><td>        // ShowInTaskbar=False 的置顶窗口切走再切回时可能失去键盘焦点，需要主动夺回。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">206</td><td class="sign">+</td><td>        void EnsureKeyboardFocus()</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">207</td><td class="sign">+</td><td>        {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">208</td><td class="sign">+</td><td>            try</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">209</td><td class="sign">+</td><td>            {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">210</td><td class="sign">+</td><td>                if (IsActive &amp;&amp; IsKeyboardFocusWithin) return;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">211</td><td class="sign">+</td><td>                Topmost = false; Topmost = true;   // 置顶窗口有时需重新声明置顶才能被激活</td></tr>
+<tr class="ctx"><td class="no">192</td><td class="no">212</td><td class="sign">&nbsp;</td><td>                Activate();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">213</td><td class="sign">+</td><td>                IntPtr h = new WindowInteropHelper(this).Handle;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">214</td><td class="sign">+</td><td>                if (h != IntPtr.Zero) SetForegroundWindow(h);</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">215</td><td class="sign">+</td><td>                if (!IsKeyboardFocusWithin) Keyboard.Focus(this);</td></tr>
+<tr class="ctx"><td class="no">193</td><td class="no">216</td><td class="sign">&nbsp;</td><td>            }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">217</td><td class="sign">+</td><td>            catch { }</td></tr>
+<tr class="ctx"><td class="no">194</td><td class="no">218</td><td class="sign">&nbsp;</td><td>        }</td></tr>
+<tr class="ctx"><td class="no">195</td><td class="no">219</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">196</td><td class="no">220</td><td class="sign">&nbsp;</td><td>        public void ExitApp()</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 14 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">211</td><td class="no">235</td><td class="sign">&nbsp;</td><td>            if (_settingsWin == null)</td></tr>
+<tr class="ctx"><td class="no">212</td><td class="no">236</td><td class="sign">&nbsp;</td><td>            {</td></tr>
+<tr class="ctx"><td class="no">213</td><td class="no">237</td><td class="sign">&nbsp;</td><td>                _settingsWin = new SettingsWindow(_cfg.Clone(), OnSettingsApplied);</td></tr>
+<tr class="del"><td class="no">214</td><td class="no"></td><td class="sign">−</td><td>                _settingsWin.Closed += (s, a) =&gt; _settingsWin = null;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">238</td><td class="sign">+</td><td>                _settingsWin.Closed += (s, a) =&gt; { _settingsWin = null; EnsureKeyboardFocus(); };</td></tr>
+<tr class="ctx"><td class="no">215</td><td class="no">239</td><td class="sign">&nbsp;</td><td>            }</td></tr>
+<tr class="ctx"><td class="no">216</td><td class="no">240</td><td class="sign">&nbsp;</td><td>            _settingsWin.Show();</td></tr>
+<tr class="ctx"><td class="no">217</td><td class="no">241</td><td class="sign">&nbsp;</td><td>            _settingsWin.Activate();</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 7 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">225</td><td class="no">249</td><td class="sign">&nbsp;</td><td>            ApplyConfigToUi();</td></tr>
+<tr class="ctx"><td class="no">226</td><td class="no">250</td><td class="sign">&nbsp;</td><td>            RegisterAllHotkeys();</td></tr>
+<tr class="ctx"><td class="no">227</td><td class="no">251</td><td class="sign">&nbsp;</td><td>            ConfigService.Save(_cfg);</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">252</td><td class="sign">+</td><td>            EnsureKeyboardFocus();   // 设置窗口刚关闭，把焦点收回来，避免第一次翻页键落空</td></tr>
+<tr class="ctx"><td class="no">228</td><td class="no">253</td><td class="sign">&nbsp;</td><td>        }</td></tr>
+<tr class="ctx"><td class="no">229</td><td class="no">254</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">230</td><td class="no">255</td><td class="sign">&nbsp;</td><td>        // ------------------------------ 文件 ------------------------------</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 31 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">262</td><td class="no">287</td><td class="sign">&nbsp;</td><td>        {</td></tr>
+<tr class="ctx"><td class="no">263</td><td class="no">288</td><td class="sign">&nbsp;</td><td>            if (_pages == null || _pages.Count == 0) return;</td></tr>
+<tr class="ctx"><td class="no">264</td><td class="no">289</td><td class="sign">&nbsp;</td><td>            _currentPage = Math.Max(0, Math.Min(page, _pages.Count - 1));</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">290</td><td class="sign">+</td><td>            _pendingTarget = double.NaN;   // 换块了，旧的待落实滚动目标作废</td></tr>
+<tr class="ctx"><td class="no">265</td><td class="no">291</td><td class="sign">&nbsp;</td><td>            RenderPage();</td></tr>
+<tr class="ctx"><td class="no">266</td><td class="no">292</td><td class="sign">&nbsp;</td><td>            DebugLog.Write("【换块】第 " + (_currentPage + 1) + "/" + _pages.Count +</td></tr>
+<tr class="ctx"><td class="no">267</td><td class="no">293</td><td class="sign">&nbsp;</td><td>                " 块 toEnd=" + toEnd + " | " + MeasureText());</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 2 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">270</td><td class="no">296</td><td class="sign">&nbsp;</td><td>                // ScrollToEnd：保证底部也是整行对齐，顶部不会露出半行。</td></tr>
+<tr class="ctx"><td class="no">271</td><td class="no">297</td><td class="sign">&nbsp;</td><td>                Dispatcher.BeginInvoke(new Action(() =&gt;</td></tr>
+<tr class="ctx"><td class="no">272</td><td class="no">298</td><td class="sign">&nbsp;</td><td>                {</td></tr>
+<tr class="del"><td class="no">273</td><td class="no"></td><td class="sign">−</td><td>                    SettleLayout();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">299</td><td class="sign">+</td><td>                    SettleStable();</td></tr>
+<tr class="ctx"><td class="no">274</td><td class="no">300</td><td class="sign">&nbsp;</td><td>                    ScrollToLine(int.MaxValue);   // 内部夹到「总行数 - 一屏行数」＝最后一屏</td></tr>
+<tr class="ctx"><td class="no">275</td><td class="no">301</td><td class="sign">&nbsp;</td><td>                }), System.Windows.Threading.DispatcherPriority.Background);</td></tr>
+<tr class="ctx"><td class="no">276</td><td class="no">302</td><td class="sign">&nbsp;</td><td>            else</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 50 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">327</td><td class="no">353</td><td class="sign">&nbsp;</td><td>            {</td></tr>
+<tr class="ctx"><td class="no">328</td><td class="no">354</td><td class="sign">&nbsp;</td><td>                _searchWin = new SearchWindow(this);</td></tr>
+<tr class="ctx"><td class="no">329</td><td class="no">355</td><td class="sign">&nbsp;</td><td>                _searchWin.Owner = this;</td></tr>
+<tr class="del"><td class="no">330</td><td class="no"></td><td class="sign">−</td><td>                _searchWin.Closed += (s, a) =&gt; { _searchWin = null; ClearSearch(); };</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">356</td><td class="sign">+</td><td>                _searchWin.Closed += (s, a) =&gt; { _searchWin = null; ClearSearch(); EnsureKeyboardFocus(); };</td></tr>
+<tr class="ctx"><td class="no">331</td><td class="no">357</td><td class="sign">&nbsp;</td><td>            }</td></tr>
+<tr class="ctx"><td class="no">332</td><td class="no">358</td><td class="sign">&nbsp;</td><td>            _searchWin.Show();</td></tr>
+<tr class="ctx"><td class="no">333</td><td class="no">359</td><td class="sign">&nbsp;</td><td>            _searchWin.Activate();</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 103 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">437</td><td class="no">463</td><td class="sign">&nbsp;</td><td>            catch { }</td></tr>
+<tr class="ctx"><td class="no">438</td><td class="no">464</td><td class="sign">&nbsp;</td><td>        }</td></tr>
+<tr class="ctx"><td class="no">439</td><td class="no">465</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">466</td><td class="sign">+</td><td>        // 结算到「稳定」为止：反复结算，直到内容实测高度连续两次一致（最多 4 轮）。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">467</td><td class="sign">+</td><td>        // 改字号 / 改窗体大小之后，"内容高 → 滚动范围"的二级依赖不是一轮就能跑完的，</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">468</td><td class="sign">+</td><td>        // 只结算一遍仍可能读到变化前的旧高度（这正是旧版"第一次按键白按"的根源）。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">469</td><td class="sign">+</td><td>        void SettleStable()</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">470</td><td class="sign">+</td><td>        {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">471</td><td class="sign">+</td><td>            double last = -1;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">472</td><td class="sign">+</td><td>            for (int i = 0; i &lt; 4; i++)</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">473</td><td class="sign">+</td><td>            {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">474</td><td class="sign">+</td><td>                SettleLayout();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">475</td><td class="sign">+</td><td>                double h = ContentText.ActualHeight;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">476</td><td class="sign">+</td><td>                if (Math.Abs(h - last) &lt; 0.5) break;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">477</td><td class="sign">+</td><td>                last = h;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">478</td><td class="sign">+</td><td>            }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">479</td><td class="sign">+</td><td>        }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">480</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">440</td><td class="no">481</td><td class="sign">&nbsp;</td><td>        // 固定行高。行高必须是一个「常量」才能做精确行对齐：</td></tr>
+<tr class="ctx"><td class="no">441</td><td class="no">482</td><td class="sign">&nbsp;</td><td>        // TextBlock 默认按每行文字的自然高度排布（MaxHeight 策略），行与行并非严格等高，</td></tr>
+<tr class="ctx"><td class="no">442</td><td class="no">483</td><td class="sign">&nbsp;</td><td>        // 因此改为 BlockLineHeight + 显式 LineHeight，行高由我们指定且各行完全一致。</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 38 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">481</td><td class="no">522</td><td class="sign">&nbsp;</td><td>            return Scroller.ViewportHeight;</td></tr>
+<tr class="ctx"><td class="no">482</td><td class="no">523</td><td class="sign">&nbsp;</td><td>        }</td></tr>
+<tr class="ctx"><td class="no">483</td><td class="no">524</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="del"><td class="no">484</td><td class="no"></td><td class="sign">−</td><td>        // 当前视口能完整显示的行数（至少 1 行）</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">525</td><td class="sign">+</td><td>        // 当前视口能完整显示的行数（至少 1 行）。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">526</td><td class="sign">+</td><td>        // 以 ScrollViewer 的「实际操作高度」为准：FitViewportToLines 已把它裁成行高的</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">527</td><td class="sign">+</td><td>        // 整数倍，因此 它 ÷ 行高 就是屏幕上真正看得见的整行数 —— 一页就是一屏，不多不少。</td></tr>
+<tr class="ctx"><td class="no">485</td><td class="no">528</td><td class="sign">&nbsp;</td><td>        int VisibleLines()</td></tr>
+<tr class="ctx"><td class="no">486</td><td class="no">529</td><td class="sign">&nbsp;</td><td>        {</td></tr>
+<tr class="del"><td class="no">487</td><td class="no"></td><td class="sign">−</td><td>            return Math.Max(1, (int)Math.Floor(HostHeight() / LineHeightPx() + 0.0001));</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">530</td><td class="sign">+</td><td>            double h = Scroller.ActualHeight;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">531</td><td class="sign">+</td><td>            if (h &lt;= 1) h = HostHeight();          // 尚未布局时的兜底</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">532</td><td class="sign">+</td><td>            return Math.Max(1, (int)Math.Floor(h / LineHeightPx() + 0.0001));</td></tr>
+<tr class="ctx"><td class="no">488</td><td class="no">533</td><td class="sign">&nbsp;</td><td>        }</td></tr>
+<tr class="ctx"><td class="no">489</td><td class="no">534</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">490</td><td class="no">535</td><td class="sign">&nbsp;</td><td>        // 当前块的总行数（文本块实测高度 ÷ 行高）</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 11 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">502</td><td class="no">547</td><td class="sign">&nbsp;</td><td>            return (int)Math.Max(0, Math.Round(Scroller.VerticalOffset / lh));</td></tr>
+<tr class="ctx"><td class="no">503</td><td class="no">548</td><td class="sign">&nbsp;</td><td>        }</td></tr>
+<tr class="ctx"><td class="no">504</td><td class="no">549</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">550</td><td class="sign">+</td><td>        // ---------------------- 滚动「落实」机制：一次按键必定前进一次 ----------------------</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">551</td><td class="sign">+</td><td>        // 字号 / 窗体尺寸刚变化时，ScrollViewer 的滚动范围会滞后一拍，此刻调用</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">552</td><td class="sign">+</td><td>        // ScrollToVerticalOffset 会被静默忽略（偏移纹丝不动）—— 用户看到的就是</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">553</td><td class="sign">+</td><td>        // "第一下白按、第二下才对"。这里把「目标偏移」记下来，若本轮没能真正滚到，</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">554</td><td class="sign">+</td><td>        // 就挂到布局完成（Loaded 优先级）之后再补，直到滚到位为止，按键绝不落空。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">555</td><td class="sign">+</td><td>        double _pendingTarget = double.NaN;   // 待落实的目标偏移（NaN = 无）</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">556</td><td class="sign">+</td><td>        int _pendingTries;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">557</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">558</td><td class="sign">+</td><td>        void RequestScroll(double target)</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">559</td><td class="sign">+</td><td>        {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">560</td><td class="sign">+</td><td>            _pendingTarget = target;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">561</td><td class="sign">+</td><td>            _pendingTries = 0;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">562</td><td class="sign">+</td><td>            CommitPendingScroll();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">563</td><td class="sign">+</td><td>        }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">564</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">565</td><td class="sign">+</td><td>        void CommitPendingScroll()</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">566</td><td class="sign">+</td><td>        {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">567</td><td class="sign">+</td><td>            if (double.IsNaN(_pendingTarget)) return;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">568</td><td class="sign">+</td><td>            SettleStable();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">569</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">570</td><td class="sign">+</td><td>            double lh = LineHeightPx();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">571</td><td class="sign">+</td><td>            double max = Scroller.ScrollableHeight;                   // ScrollViewer 自己的可滚动范围</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">572</td><td class="sign">+</td><td>            double expected = Math.Max(0, TotalLines() - VisibleLines()) * lh;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">573</td><td class="sign">+</td><td>            // 排版是否已结算：ScrollViewer 的可滚动范围应当与我们的行模型一致。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">574</td><td class="sign">+</td><td>            // 不一致就说明滚动范围还没算好，这一轮滚过去也会被静默忽略。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">575</td><td class="sign">+</td><td>            bool ready = Math.Abs(max - expected) &lt;= 1.5;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">576</td><td class="sign">+</td><td>            double want = ready ? Math.Min(_pendingTarget, max) : _pendingTarget;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">577</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">578</td><td class="sign">+</td><td>            Scroller.ScrollToVerticalOffset(want);</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">579</td><td class="sign">+</td><td>            Scroller.UpdateLayout();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">580</td><td class="sign">+</td><td>            double after = Scroller.VerticalOffset;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">581</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">582</td><td class="sign">+</td><td>            _pendingTries++;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">583</td><td class="sign">+</td><td>            bool reached = Math.Abs(after - want) &lt;= 0.6;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">584</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">585</td><td class="sign">+</td><td>            if ((reached &amp;&amp; ready) || _pendingTries &gt; 5)</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">586</td><td class="sign">+</td><td>            {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">587</td><td class="sign">+</td><td>                DebugLog.Write("    [滚动落实] want=" + DebugLog.N(want) + " 实际=" + DebugLog.N(after) +</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">588</td><td class="sign">+</td><td>                    " max=" + DebugLog.N(max) + "/期望" + DebugLog.N(expected) +</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">589</td><td class="sign">+</td><td>                    " try=" + _pendingTries + (reached &amp;&amp; ready ? "" : "（放弃：排版始终未就绪）"));</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">590</td><td class="sign">+</td><td>                _pendingTarget = double.NaN;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">591</td><td class="sign">+</td><td>                return;</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">592</td><td class="sign">+</td><td>            }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">593</td><td class="sign">+</td><td>            DebugLog.Write("    [滚动延迟] want=" + DebugLog.N(want) + " 实际=" + DebugLog.N(after) +</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">594</td><td class="sign">+</td><td>                " max=" + DebugLog.N(max) + "/期望" + DebugLog.N(expected) +</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">595</td><td class="sign">+</td><td>                " try=" + _pendingTries + " → 布局完成后重试");</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">596</td><td class="sign">+</td><td>            Dispatcher.BeginInvoke(new Action(CommitPendingScroll),</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">597</td><td class="sign">+</td><td>                System.Windows.Threading.DispatcherPriority.Loaded);</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">598</td><td class="sign">+</td><td>        }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">599</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">505</td><td class="no">600</td><td class="sign">&nbsp;</td><td>        // 滚到指定行（自动夹在合法范围内：0 ~ 总行数-一屏行数）</td></tr>
+<tr class="ctx"><td class="no">506</td><td class="no">601</td><td class="sign">&nbsp;</td><td>        void ScrollToLine(int line)</td></tr>
+<tr class="ctx"><td class="no">507</td><td class="no">602</td><td class="sign">&nbsp;</td><td>        {</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 1 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">509</td><td class="no">604</td><td class="sign">&nbsp;</td><td>            int maxTop = Math.Max(0, TotalLines() - VisibleLines());</td></tr>
+<tr class="ctx"><td class="no">510</td><td class="no">605</td><td class="sign">&nbsp;</td><td>            int want = line;</td></tr>
+<tr class="ctx"><td class="no">511</td><td class="no">606</td><td class="sign">&nbsp;</td><td>            line = Math.Max(0, Math.Min(line, maxTop));</td></tr>
+<tr class="del"><td class="no">512</td><td class="no"></td><td class="sign">−</td><td>            double target = line * lh;</td></tr>
+<tr class="del"><td class="no">513</td><td class="no"></td><td class="sign">−</td><td>            double before = Scroller.VerticalOffset;</td></tr>
+<tr class="del"><td class="no">514</td><td class="no"></td><td class="sign">−</td><td>            Scroller.ScrollToVerticalOffset(target);</td></tr>
+<tr class="del"><td class="no">515</td><td class="no"></td><td class="sign">−</td><td>            Scroller.UpdateLayout();</td></tr>
+<tr class="ctx"><td class="no">516</td><td class="no">607</td><td class="sign">&nbsp;</td><td>            DebugLog.Write("    ScrollToLine(请求" + want + " 夹到" + line + "/maxTop=" + maxTop +</td></tr>
+<tr class="del"><td class="no">517</td><td class="no"></td><td class="sign">−</td><td>                ") target=" + DebugLog.N(target) + " offset " +</td></tr>
+<tr class="del"><td class="no">518</td><td class="no"></td><td class="sign">−</td><td>                DebugLog.N(before) + " → " + DebugLog.N(Scroller.VerticalOffset));</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">608</td><td class="sign">+</td><td>                ") target=" + DebugLog.N(line * lh) + " 当前=" + DebugLog.N(Scroller.VerticalOffset));</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">609</td><td class="sign">+</td><td>            RequestScroll(line * lh);      // 交给落实机制，保证一定滚到位</td></tr>
+<tr class="ctx"><td class="no">519</td><td class="no">610</td><td class="sign">&nbsp;</td><td>        }</td></tr>
+<tr class="ctx"><td class="no">520</td><td class="no">611</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">521</td><td class="no">612</td><td class="sign">&nbsp;</td><td>        // 把滚动位置吸附到整行边界（字号/窗口尺寸变化后调用，消除半行错位）</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 34 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">556</td><td class="no">647</td><td class="sign">&nbsp;</td><td>        {</td></tr>
+<tr class="ctx"><td class="no">557</td><td class="no">648</td><td class="sign">&nbsp;</td><td>            if (_pages == null || _pages.Count == 0) return;</td></tr>
+<tr class="ctx"><td class="no">558</td><td class="no">649</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="del"><td class="no">559</td><td class="no"></td><td class="sign">−</td><td>            SettleLayout();                       // 先结算排版，再量高度（字号刚改过也不会读到旧值）</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">650</td><td class="sign">+</td><td>            SettleStable();                       // 结算到稳定，量出来的高度才是真的</td></tr>
+<tr class="ctx"><td class="no">560</td><td class="no">651</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">561</td><td class="no">652</td><td class="sign">&nbsp;</td><td>            int per = VisibleLines();             // 一屏能放下的整行数</td></tr>
+<tr class="ctx"><td class="no">562</td><td class="no">653</td><td class="sign">&nbsp;</td><td>            int total = TotalLines();             // 本块总行数</td></tr>
+<tr class="ctx"><td class="no">563</td><td class="no">654</td><td class="sign">&nbsp;</td><td>            int top = TopLine();                  // 当前屏顶行号</td></tr>
+<tr class="del"><td class="no">564</td><td class="no"></td><td class="sign">−</td><td>            double before = Scroller.VerticalOffset;</td></tr>
+<tr class="ctx"><td class="no">565</td><td class="no">655</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">566</td><td class="no">656</td><td class="sign">&nbsp;</td><td>            DebugLog.Write("【下翻】" + MeasureText() +</td></tr>
+<tr class="ctx"><td class="no">567</td><td class="no">657</td><td class="sign">&nbsp;</td><td>                " | per=" + per + " total=" + total + " top=" + top +</td></tr>
+<tr class="ctx"><td class="no">568</td><td class="no">658</td><td class="sign">&nbsp;</td><td>                " → " + (top + per &lt; total ? "滚到第" + (top + per) + "行" : "本块到底→下一块"));</td></tr>
+<tr class="ctx"><td class="no">569</td><td class="no">659</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">570</td><td class="no">660</td><td class="sign">&nbsp;</td><td>            if (top + per &lt; total)</td></tr>
+<tr class="del"><td class="no">571</td><td class="no"></td><td class="sign">−</td><td>            {</td></tr>
+<tr class="del"><td class="no">572</td><td class="no"></td><td class="sign">−</td><td>                ScrollToLine(top + per);</td></tr>
+<tr class="del"><td class="no">573</td><td class="no"></td><td class="sign">−</td><td>                Scroller.UpdateLayout();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">661</td><td class="sign">+</td><td>                ScrollToLine(top + per);     // 落实机制保证真正滚到位，不会白按</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">662</td><td class="sign">+</td><td>            else</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">663</td><td class="sign">+</td><td>                NextPage();                  // 已到本块最后一屏，接下一块开头</td></tr>
+<tr class="ctx"><td class="no">574</td><td class="no">664</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="del"><td class="no">575</td><td class="no"></td><td class="sign">−</td><td>                // 没拉动（多半是刚改字号、测量还没结算）→ 重新量一次再试，</td></tr>
+<tr class="del"><td class="no">576</td><td class="no"></td><td class="sign">−</td><td>                // 保证"每按一次必定前进"，不会再出现白按一下的情况。</td></tr>
+<tr class="del"><td class="no">577</td><td class="no"></td><td class="sign">−</td><td>                if (Scroller.VerticalOffset &lt;= before + 0.5)</td></tr>
+<tr class="del"><td class="no">578</td><td class="no"></td><td class="sign">−</td><td>                {</td></tr>
+<tr class="del"><td class="no">579</td><td class="no"></td><td class="sign">−</td><td>                    DebugLog.Write("  → 未前进，重测后重试：" + MeasureText());</td></tr>
+<tr class="del"><td class="no">580</td><td class="no"></td><td class="sign">−</td><td>                    SettleLayout();</td></tr>
+<tr class="del"><td class="no">581</td><td class="no"></td><td class="sign">−</td><td>                    per = VisibleLines(); total = TotalLines(); top = TopLine();</td></tr>
+<tr class="del"><td class="no">582</td><td class="no"></td><td class="sign">−</td><td>                    if (top + per &lt; total)</td></tr>
+<tr class="del"><td class="no">583</td><td class="no"></td><td class="sign">−</td><td>                    {</td></tr>
+<tr class="del"><td class="no">584</td><td class="no"></td><td class="sign">−</td><td>                        ScrollToLine(top + per);</td></tr>
+<tr class="del"><td class="no">585</td><td class="no"></td><td class="sign">−</td><td>                        Scroller.UpdateLayout();</td></tr>
+<tr class="del"><td class="no">586</td><td class="no"></td><td class="sign">−</td><td>                    }</td></tr>
+<tr class="del"><td class="no">587</td><td class="no"></td><td class="sign">−</td><td>                }</td></tr>
+<tr class="del"><td class="no">588</td><td class="no"></td><td class="sign">−</td><td>                if (Scroller.VerticalOffset &lt;= before + 0.5)</td></tr>
+<tr class="del"><td class="no">589</td><td class="no"></td><td class="sign">−</td><td>                {</td></tr>
+<tr class="del"><td class="no">590</td><td class="no"></td><td class="sign">−</td><td>                    DebugLog.Write("  → 仍未前进，改走下一块");</td></tr>
+<tr class="del"><td class="no">591</td><td class="no"></td><td class="sign">−</td><td>                    NextPage();</td></tr>
+<tr class="del"><td class="no">592</td><td class="no"></td><td class="sign">−</td><td>                }</td></tr>
+<tr class="del"><td class="no">593</td><td class="no"></td><td class="sign">−</td><td>            }</td></tr>
+<tr class="del"><td class="no">594</td><td class="no"></td><td class="sign">−</td><td>            else</td></tr>
+<tr class="del"><td class="no">595</td><td class="no"></td><td class="sign">−</td><td>            {</td></tr>
+<tr class="del"><td class="no">596</td><td class="no"></td><td class="sign">−</td><td>                NextPage();</td></tr>
+<tr class="del"><td class="no">597</td><td class="no"></td><td class="sign">−</td><td>            }</td></tr>
+<tr class="ctx"><td class="no">598</td><td class="no">665</td><td class="sign">&nbsp;</td><td>            DebugLog.Write("  [/下翻] " + MeasureText());</td></tr>
+<tr class="ctx"><td class="no">599</td><td class="no">666</td><td class="sign">&nbsp;</td><td>        }</td></tr>
+<tr class="ctx"><td class="no">600</td><td class="no">667</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 1 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">602</td><td class="no">669</td><td class="sign">&nbsp;</td><td>        {</td></tr>
+<tr class="ctx"><td class="no">603</td><td class="no">670</td><td class="sign">&nbsp;</td><td>            if (_pages == null || _pages.Count == 0) return;</td></tr>
+<tr class="ctx"><td class="no">604</td><td class="no">671</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="del"><td class="no">605</td><td class="no"></td><td class="sign">−</td><td>            SettleLayout();</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">672</td><td class="sign">+</td><td>            SettleStable();</td></tr>
+<tr class="ctx"><td class="no">606</td><td class="no">673</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">607</td><td class="no">674</td><td class="sign">&nbsp;</td><td>            int per = VisibleLines();</td></tr>
+<tr class="ctx"><td class="no">608</td><td class="no">675</td><td class="sign">&nbsp;</td><td>            int top = TopLine();</td></tr>
+<tr class="del"><td class="no">609</td><td class="no"></td><td class="sign">−</td><td>            double before = Scroller.VerticalOffset;</td></tr>
+<tr class="ctx"><td class="no">610</td><td class="no">676</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">611</td><td class="no">677</td><td class="sign">&nbsp;</td><td>            DebugLog.Write("【上翻】" + MeasureText() +</td></tr>
+<tr class="ctx"><td class="no">612</td><td class="no">678</td><td class="sign">&nbsp;</td><td>                " | per=" + per + " top=" + top +</td></tr>
+<tr class="ctx"><td class="no">613</td><td class="no">679</td><td class="sign">&nbsp;</td><td>                " → " + (top &gt; 0 ? "退到第" + Math.Max(top - per, 0) + "行" : "本块顶→上一块末尾"));</td></tr>
+<tr class="ctx"><td class="no">614</td><td class="no">680</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">615</td><td class="no">681</td><td class="sign">&nbsp;</td><td>            if (top &gt; 0)</td></tr>
+<tr class="del"><td class="no">616</td><td class="no"></td><td class="sign">−</td><td>            {</td></tr>
+<tr class="ctx"><td class="no">617</td><td class="no">682</td><td class="sign">&nbsp;</td><td>                ScrollToLine(top - per);</td></tr>
+<tr class="del"><td class="no">618</td><td class="no"></td><td class="sign">−</td><td>                Scroller.UpdateLayout();</td></tr>
+<tr class="del"><td class="no">619</td><td class="no"></td><td class="sign">−</td><td>                if (Scroller.VerticalOffset &gt;= before - 0.5)</td></tr>
+<tr class="del"><td class="no">620</td><td class="no"></td><td class="sign">−</td><td>                {</td></tr>
+<tr class="del"><td class="no">621</td><td class="no"></td><td class="sign">−</td><td>                    DebugLog.Write("  → 未退回，重测后重试：" + MeasureText());</td></tr>
+<tr class="del"><td class="no">622</td><td class="no"></td><td class="sign">−</td><td>                    SettleLayout();</td></tr>
+<tr class="del"><td class="no">623</td><td class="no"></td><td class="sign">−</td><td>                    top = TopLine(); per = VisibleLines();</td></tr>
+<tr class="del"><td class="no">624</td><td class="no"></td><td class="sign">−</td><td>                    if (top &gt; 0) { ScrollToLine(top - per); Scroller.UpdateLayout(); }</td></tr>
+<tr class="del"><td class="no">625</td><td class="no"></td><td class="sign">−</td><td>                }</td></tr>
+<tr class="del"><td class="no">626</td><td class="no"></td><td class="sign">−</td><td>                if (Scroller.VerticalOffset &gt;= before - 0.5 &amp;&amp; _currentPage &gt; 0)</td></tr>
+<tr class="del"><td class="no">627</td><td class="no"></td><td class="sign">−</td><td>                    ShowPage(_currentPage - 1, true);</td></tr>
+<tr class="del"><td class="no">628</td><td class="no"></td><td class="sign">−</td><td>            }</td></tr>
+<tr class="ctx"><td class="no">629</td><td class="no">683</td><td class="sign">&nbsp;</td><td>            else if (_currentPage &gt; 0)</td></tr>
+<tr class="del"><td class="no">630</td><td class="no"></td><td class="sign">−</td><td>            {</td></tr>
+<tr class="del"><td class="no">631</td><td class="no"></td><td class="sign">−</td><td>                ShowPage(_currentPage - 1, true); // 已到块顶 → 回到上一块的末尾</td></tr>
+<tr class="del"><td class="no">632</td><td class="no"></td><td class="sign">−</td><td>            }</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">684</td><td class="sign">+</td><td>                ShowPage(_currentPage - 1, true);   // 已到块顶 → 回到上一块的末尾</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">685</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">633</td><td class="no">686</td><td class="sign">&nbsp;</td><td>            DebugLog.Write("  [/上翻] " + MeasureText());</td></tr>
+<tr class="ctx"><td class="no">634</td><td class="no">687</td><td class="sign">&nbsp;</td><td>        }</td></tr>
+<tr class="ctx"><td class="no">635</td><td class="no">688</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 106 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">742</td><td class="no">795</td><td class="sign">&nbsp;</td><td>        // Shift+空格/PgUp/↑/← 向上翻（到块顶自动回上一块底部）；Home/End 跳首末块</td></tr>
+<tr class="ctx"><td class="no">743</td><td class="no">796</td><td class="sign">&nbsp;</td><td>        protected override void OnPreviewKeyDown(KeyEventArgs e)</td></tr>
+<tr class="ctx"><td class="no">744</td><td class="no">797</td><td class="sign">&nbsp;</td><td>        {</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">798</td><td class="sign">+</td><td>            // 诊断：任何到达本窗口的按键都记一笔。若"按了没反应"而日志里查不到这一行，</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">799</td><td class="sign">+</td><td>            // 即可断定按键根本没送到窗口（键盘焦点不在本窗口），而不是翻页逻辑的问题。</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">800</td><td class="sign">+</td><td>            DebugLog.Write("【按键到达】" + e.Key + " mods=" + Keyboard.Modifiers +</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">801</td><td class="sign">+</td><td>                " active=" + IsActive + " focusIn=" + IsKeyboardFocusWithin +</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">802</td><td class="sign">+</td><td>                " offset=" + DebugLog.N(Scroller.VerticalOffset));</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">803</td><td class="sign">+</td><td>&nbsp;</td></tr>
+<tr class="ctx"><td class="no">745</td><td class="no">804</td><td class="sign">&nbsp;</td><td>            switch (e.Key)</td></tr>
+<tr class="ctx"><td class="no">746</td><td class="no">805</td><td class="sign">&nbsp;</td><td>            {</td></tr>
+<tr class="ctx"><td class="no">747</td><td class="no">806</td><td class="sign">&nbsp;</td><td>                case Key.Escape:</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 76 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">824</td><td class="no">883</td><td class="sign">&nbsp;</td><td>    }</td></tr>
+<tr class="ctx"><td class="no">825</td><td class="no">884</td><td class="sign">&nbsp;</td><td>}</td></tr>
+<tr class="ctx"><td class="no">826</td><td class="no">885</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+</div>
+<div class="file">
+<div class="fname"><span>SimpleReader/App.xaml.cs</span><span class="stat">+1 / -1 · LF · 6.3 KB</span></div>
+<div class="fnote">版本号 v1.2.9 → v1.3.0</div>
+<table class="diff">
+<tr class="ctx"><td class="no">1</td><td class="no">1</td><td class="sign">&nbsp;</td><td>using System;</td></tr>
+<tr class="ctx"><td class="no">2</td><td class="no">2</td><td class="sign">&nbsp;</td><td>using System.Drawing;</td></tr>
+<tr class="ctx"><td class="no">3</td><td class="no">3</td><td class="sign">&nbsp;</td><td>using System.Threading;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 7 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">11</td><td class="no">11</td><td class="sign">&nbsp;</td><td>    /// &lt;/summary&gt;</td></tr>
+<tr class="ctx"><td class="no">12</td><td class="no">12</td><td class="sign">&nbsp;</td><td>    public partial class App : Application</td></tr>
+<tr class="ctx"><td class="no">13</td><td class="no">13</td><td class="sign">&nbsp;</td><td>    {</td></tr>
+<tr class="del"><td class="no">14</td><td class="no"></td><td class="sign">−</td><td>        internal const string Version = "v1.2.9";</td></tr>
+<tr class="ins"><td class="no"></td><td class="no">14</td><td class="sign">+</td><td>        internal const string Version = "v1.3.0";</td></tr>
+<tr class="ctx"><td class="no">15</td><td class="no">15</td><td class="sign">&nbsp;</td><td>        const string MutexName = "SimpleReader.SingleInstance";</td></tr>
+<tr class="ctx"><td class="no">16</td><td class="no">16</td><td class="sign">&nbsp;</td><td>        const string ShowEventName = "SimpleReader.ShowExisting";</td></tr>
+<tr class="ctx"><td class="no">17</td><td class="no">17</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+<tr class="sep"><td colspan="4">…… 省略 135 行未改动内容 ……</td></tr>
+<tr class="ctx"><td class="no">153</td><td class="no">153</td><td class="sign">&nbsp;</td><td>    }</td></tr>
+<tr class="ctx"><td class="no">154</td><td class="no">154</td><td class="sign">&nbsp;</td><td>}</td></tr>
+<tr class="ctx"><td class="no">155</td><td class="no">155</td><td class="sign">&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+</div>
+<footer>由 gen_change_report.py 生成 · 2026-10-13 11:12</footer>
+</div></body></html>

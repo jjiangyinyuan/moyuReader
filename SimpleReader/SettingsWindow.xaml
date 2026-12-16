@@ -1,0 +1,75 @@
+<Window x:Class="SimpleReader.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SimpleReader 设置" Width="400" SizeToContent="Height"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" Topmost="True">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="14">
+
+            <TextBlock Text="字体" FontWeight="SemiBold"/>
+            <ComboBox x:Name="FontBox" IsEditable="True" Margin="0,2,0,8"/>
+
+            <TextBlock Text="字号" FontWeight="SemiBold"/>
+            <TextBox x:Name="FontSizeBox" Margin="0,2,0,8"/>
+
+            <TextBlock Text="字体颜色（#RRGGBB 或 #AARRGGBB）" FontWeight="SemiBold"/>
+            <ComboBox x:Name="FontColorBox" IsEditable="True" Margin="0,2,0,8">
+                <ComboBoxItem Content="#FFFFFFFF"/>
+                <ComboBoxItem Content="#FF000000"/>
+                <ComboBoxItem Content="#FFFFFF99"/>
+                <ComboBoxItem Content="#FF9FE1CB"/>
+                <ComboBoxItem Content="#FF85B7EB"/>
+                <ComboBoxItem Content="#FFF5C4B3"/>
+            </ComboBox>
+
+            <TextBlock FontWeight="SemiBold">
+                <Run Text="文字不透明度："/><Run Text="{Binding Value, ElementName=TextOpacitySlider, StringFormat=0.00}"/>
+            </TextBlock>
+            <Slider x:Name="TextOpacitySlider" Minimum="0.2" Maximum="1"
+                    TickFrequency="0.05" IsSnapToTickEnabled="True" Margin="0,2,0,8"/>
+
+            <TextBlock Text="背景颜色（普通模式下生效）" FontWeight="SemiBold"/>
+            <ComboBox x:Name="BgColorBox" IsEditable="True" Margin="0,2,0,8">
+                <ComboBoxItem Content="#FF202020"/>
+                <ComboBoxItem Content="#FF000000"/>
+                <ComboBoxItem Content="#FFFFFFFF"/>
+                <ComboBoxItem Content="#FF0C1B2A"/>
+            </ComboBox>
+
+            <TextBlock FontWeight="SemiBold">
+                <Run Text="背景不透明度："/><Run Text="{Binding Value, ElementName=BgOpacitySlider, StringFormat=0.00}"/>
+            </TextBlock>
+            <Slider x:Name="BgOpacitySlider" Minimum="0" Maximum="1"
+                    TickFrequency="0.05" IsSnapToTickEnabled="True" Margin="0,2,0,8"/>
+
+            <TextBlock Text="全局热键（点击输入框后按下组合键录入，需含 Ctrl/Alt/Shift/Win 之一）"
+                       FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,6,0,2"/>
+            <Grid Margin="0,2,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="显示 / 隐藏" VerticalAlignment="Center"/>
+                <TextBox x:Name="HotkeyVisibilityBox" Grid.Column="1" IsReadOnly="True"
+                         KeyDown="HotkeyBox_KeyDown" Margin="0,2"/>
+                <TextBlock Text="退出程序" Grid.Row="1" VerticalAlignment="Center"/>
+                <TextBox x:Name="HotkeyExitBox" Grid.Row="1" Grid.Column="1" IsReadOnly="True"
+                         KeyDown="HotkeyBox_KeyDown" Margin="0,2"/>
+                <TextBlock Text="透明模式" Grid.Row="2" VerticalAlignment="Center"/>
+                <TextBox x:Name="HotkeyTransparentBox" Grid.Row="2" Grid.Column="1" IsReadOnly="True"
+                         KeyDown="HotkeyBox_KeyDown" Margin="0,2"/>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+                <Button Content="确定" Width="72" Margin="0,0,8,0" IsDefault="True" Click="Ok_Click"/>
+                <Button Content="取消" Width="72" IsCancel="True" Click="Cancel_Click"/>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>
